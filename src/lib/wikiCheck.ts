@@ -100,7 +100,7 @@ export function checkWikiDoc(
   for (const { index } of lines) {
     const pgn = content
       .slice(index)
-      .match(/^<BoardLine\s+pgn='([^']+)'\s*>/)?.[1];
+      .match(/^<BoardLine\s+pgn=(["'])(.+?)\1\s*>/)?.[2];
     if (!pgn) {
       errors.push("BoardLine은 <BoardLine pgn='...'> 형식으로 써야 함");
       continue;
@@ -119,6 +119,10 @@ export function checkWikiDoc(
     }
   };
   missing("문서", doc.related, context.docs);
+  const inline = [...content.matchAll(/\]\(\/wiki\/([^)#]+)/g)].map(
+    (m) => m[1],
+  );
+  missing("문서", inline, context.docs);
   missing("오프닝 문서", doc.openings, context.openings);
   missing("명국", doc.games, context.games);
 

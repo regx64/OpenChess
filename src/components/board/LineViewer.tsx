@@ -53,12 +53,20 @@ export default function LineViewer({
   className,
   header,
 }: LineViewerProps) {
-  const { moves, startFen } = useMemo(() => {
+  const { moves, startFen, startShapes } = useMemo(() => {
     try {
       const tree = parsePgn(pgn);
-      return { moves: tree.mainlineFrom(), startFen: tree.root.fen };
+      return {
+        moves: tree.mainlineFrom(),
+        startFen: tree.root.fen,
+        startShapes: tree.root.shapes,
+      };
     } catch {
-      return { moves: [] as MoveNode[], startFen: undefined };
+      return {
+        moves: [] as MoveNode[],
+        startFen: undefined,
+        startShapes: undefined,
+      };
     }
   }, [pgn]);
 
@@ -164,6 +172,7 @@ export default function LineViewer({
         orientation={orientation}
         movable="none"
         lastMove={current ? { from: current.from, to: current.to } : null}
+        arrows={current ? current.shapes : startShapes}
       />
       <div className="grid grid-cols-6 gap-1">
         {controls.map(({ label, icon: Icon, onClick, disabled }) => (

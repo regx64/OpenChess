@@ -66,6 +66,17 @@ describe("백과 문서 검사", () => {
       check({ category: "players", sources: [source, source] }),
       "years",
     ));
+  test("큰따옴표로 쓴 BoardLine", () => {
+    expect(check({}, '<BoardLine pgn="1. e4 e5">보기</BoardLine>')).toEqual([]);
+    expectOne(
+      check({}, '<BoardLine pgn="1. e4 e4">보기</BoardLine>'),
+      "BoardLine",
+    );
+  });
+  test("본문의 백과 링크", () => {
+    expect(check({}, "[캐슬링](/wiki/rules/castling)")).toEqual([]);
+    expectOne(check({}, "[승격](/wiki/rules/promotion)"), "rules/promotion");
+  });
   test("킹 없는 배치", () =>
     expectOne(
       check({ board: '[SetUp "1"][FEN "8/8/8/3N4/8/8/8/8 w - - 0 1"]' }),
@@ -92,7 +103,7 @@ describe("백과 문서 검사", () => {
     ));
   test("BoardLine 형식", () =>
     expectOne(
-      check({}, '<BoardLine pgn="1. e4">보기</BoardLine>'),
+      check({}, '<BoardLine pgn={"1. e4"}>보기</BoardLine>'),
       "BoardLine",
     ));
   test("보드 없는 문서의 BoardLine", () =>
