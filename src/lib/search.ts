@@ -54,11 +54,11 @@ export const normalizeEnglish = (text: string): string =>
     .replace(/-/g, " ")
     .toLowerCase();
 
-const hasHangul = (text: string) => /[ㄱ-ㅎ가-힣]/.test(text);
-const isChosungOnly = (text: string) => /^[ㄱ-ㅎ\s]+$/.test(text);
+export const hasHangul = (text: string) => /[ㄱ-ㅎ가-힣]/.test(text);
+export const isChosungOnly = (text: string) => /^[ㄱ-ㅎ\s]+$/.test(text);
 
 /** 편집 거리 (오타 허용 검색용, limit을 넘으면 일찍 끝냄) */
-function editDistance(a: string, b: string, limit: number): number {
+export function editDistance(a: string, b: string, limit: number): number {
   if (Math.abs(a.length - b.length) > limit) return limit + 1;
   let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
@@ -108,22 +108,27 @@ export function buildSearchIndex(
   return { book, entries };
 }
 
-/** 수순처럼 보이는 입력을 SAN 목록으로 (아니면 null) */
-function parseMoves(query: string): string[] | null {
+/** 수순 표기로만 된 입력을 수 목록으로 (아니면 null). 실제로 둘 수 있는지는 보지 않음 */
+export function moveTokens(query: string): string[] | null {
   const tokens = query
     .replace(/\d+\.(\.\.)?/g, " ")
     .split(/[\s,]+/)
     .filter(Boolean);
-  if (
-    !tokens.length ||
-    !tokens.every((t) =>
-      /^([KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?[+#]?|O-O(-O)?[+#]?|0-0(-0)?)$/.test(
-        t,
-      ),
-    )
-  ) {
-    return null;
-  }
+  const isMove = (token: string) =>
+    /^([KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?[+#]?|O-O(-O)?[+#]?|0-0(-0)?)$/.test(
+      token,
+    );
+  return tokens.length > 0 && tokens.every(isMove) ? tokens : null;
+}
+
+/** ECO 코드나 그 앞부분인지 (예: "B90", "C4") */
+export const isEcoCode = (query: string): boolean =>
+  /^[A-Ea-e]\d{0,2}$/.test(query);
+
+/** 처음 위치부터 둘 수 있는 수순을 SAN 목록으로 (아니면 null) */
+function parseMoves(query: string): string[] | null {
+  const tokens = moveTokens(query);
+  if (!tokens) return null;
   const game = new Chess();
   try {
     for (const token of tokens) game.move(token.replace(/0/g, "O"));
@@ -132,6 +137,10 @@ function parseMoves(query: string): string[] | null {
   }
   return game.history();
 }
+
+/** "O-O"처럼 수순 표기지만 처음 위치에서 둘 수 없으면 오프닝을 찾는 말이 아님 */
+export const isOpeningQuery = (query: string): boolean =>
+  moveTokens(query) === null || parseMoves(query) !== null;
 
 /** 수순으로 찾기: 그 위치의 오프닝과 그 아래 이어지는 오프닝들 */
 function searchByMoves(
@@ -185,7 +194,7 @@ export function searchOpenings(
   if (sans) return searchByMoves(index, sans, limit);
 
   // 2) ECO 코드 (예: "B90", "C4")
-  if (/^[A-Ea-e]\d{0,2}$/.test(query)) {
+  if (isEcoCode(query)) {
     const prefix = query.toUpperCase();
     return index.entries
       .filter((entry) => entry.eco.startsWith(prefix))
