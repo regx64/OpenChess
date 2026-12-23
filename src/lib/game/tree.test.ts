@@ -137,6 +137,11 @@ describe("태그를 뺀 수순", () => {
     expect(movetext('[SetUp "1"][FEN "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"]')).toBe(
       "",
     );
+    expect(
+      movetext(
+        '[SetUp "1"][FEN "k7/8/8/8/3N4/8/8/7K w - - 0 1"] { [%csl Gb3,Gb5] }',
+      ),
+    ).toBe("");
     expect(movetext("1. e4 e5")).toBe("1. e4 e5");
     expect(movetext("1. e4 { [%cal Ge2e4] } e5")).toBe(
       "1. e4 { [%cal Ge2e4] } e5",
