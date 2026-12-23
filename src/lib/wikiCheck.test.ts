@@ -1,0 +1,96 @@
+import { describe, expect, test } from "bun:test";
+import { checkWikiDoc } from "./wikiCheck";
+import type { WikiDoc } from "./wikiDoc";
+
+const CASTLE = '[SetUp "1"][FEN "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"] 1. O-O';
+const source = { title: "FIDE", url: "https://handbook.fide.com/" };
+const context = {
+  docs: new Set(["rules/castling"]),
+  openings: new Set(["ruy-lopez"]),
+  games: new Set(["opera-game"]),
+};
+
+const check = (overrides: Partial<WikiDoc> = {}, content = "본문") =>
+  checkWikiDoc(
+    {
+      category: "rules",
+      slug: "castling",
+      title: "캐슬링",
+      name: "Castling",
+      summary: "요약",
+      order: 1,
+      aliases: [],
+      board: CASTLE,
+      related: ["rules/castling"],
+      openings: ["ruy-lopez"],
+      games: ["opera-game"],
+      years: null,
+      reign: null,
+      sources: [source],
+      ...overrides,
+    },
+    content,
+    context,
+  );
+
+const expectOne = (errors: string[], text: string) => {
+  expect(errors).toHaveLength(1);
+  expect(errors[0]).toContain(text);
+};
+
+describe("백과 문서 검사", () => {
+  test("올바른 문서", () => {
+    expect(
+      check(
+        {},
+        `수순 \`1. e4 e5\`\n\n<BoardLine pgn='${CASTLE}'>보기</BoardLine>`,
+      ),
+    ).toEqual([]);
+  });
+  test("필수 항목", () => expectOne(check({ title: "" }), "title"));
+  test("슬러그 형식", () => expectOne(check({ slug: "Castling_1" }), "슬러그"));
+  test("출처 없음", () => expectOne(check({ sources: [] }), "출처"));
+  test("역사 문서는 출처 2개", () =>
+    expectOne(check({ category: "history" }), "출처"));
+  test("출처 주소", () =>
+    expectOne(
+      check({ sources: [{ title: "FIDE", url: "handbook" }] }),
+      "출처",
+    ));
+  test("용어 요약 길이", () => {
+    expect(check({ category: "terms", summary: "가".repeat(80) })).toEqual([]);
+    expectOne(check({ category: "terms", summary: "가".repeat(81) }), "80자");
+  });
+  test("선수의 생몰 연도", () =>
+    expectOne(
+      check({ category: "players", sources: [source, source] }),
+      "years",
+    ));
+  test("킹 없는 배치", () =>
+    expectOne(
+      check({ board: '[SetUp "1"][FEN "8/8/8/3N4/8/8/8/8 w - - 0 1"]' }),
+      "board",
+    ));
+  test("보드에 둘 수 없는 수", () =>
+    expectOne(check({ board: "1. e5" }), "board"));
+  test("BoardLine에 둘 수 없는 수", () =>
+    expectOne(
+      check({}, "<BoardLine pgn='1. e5'>보기</BoardLine>"),
+      "BoardLine",
+    ));
+  test("BoardLine 형식", () =>
+    expectOne(
+      check({}, '<BoardLine pgn="1. e4">보기</BoardLine>'),
+      "BoardLine",
+    ));
+  test("보드 없는 문서의 BoardLine", () =>
+    expectOne(
+      check({ board: null }, "<BoardLine pgn='1. e4'>보기</BoardLine>"),
+      "board",
+    ));
+  test("본문의 잘못된 수순", () => expectOne(check({}, "`1. e5`"), "1. e5"));
+  test("없는 관련 문서", () =>
+    expectOne(check({ related: ["rules/none"] }), "rules/none"));
+  test("없는 오프닝", () => expectOne(check({ openings: ["none"] }), "none"));
+  test("없는 명국", () => expectOne(check({ games: ["none"] }), "none"));
+});
