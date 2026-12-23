@@ -24,10 +24,11 @@ export const NAV_ITEMS: NavItem[] = [
     match: (pathname) => pathname === "/",
   },
   {
-    href: "/openings",
-    label: "오프닝",
+    href: "/wiki",
+    label: "백과",
     icon: BookOpen,
-    match: (pathname) => pathname.startsWith("/openings"),
+    match: (pathname) =>
+      pathname.startsWith("/wiki") || pathname.startsWith("/openings"),
   },
   {
     href: "/train",

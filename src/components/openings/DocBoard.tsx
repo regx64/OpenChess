@@ -4,6 +4,7 @@ import React, { createContext, useContext, useRef, useState } from "react";
 import { LayoutGrid, X } from "lucide-react";
 import LineViewer from "@/components/board/LineViewer";
 import { Button } from "@/components/ui/button";
+import { movetext } from "@/lib/game/tree";
 
 interface DocBoardState {
   show: (pgn: string, label: string) => void;
@@ -31,34 +32,47 @@ function nearestHeading(element: HTMLElement | null): string {
 /**
  * 문서 옆(넓은 화면) 또는 아래 시트(모바일)에 보드를 두고,
  * 본문의 수순을 누르면 페이지를 떠나지 않고 그 보드에서 재생합니다.
+ * mainPgn이 없으면 보드 없이 본문만 보여 줍니다.
  */
 export function DocBoardLayout({
   mainPgn,
   title,
   children,
 }: {
-  mainPgn: string;
+  mainPgn?: string;
   title: string;
   children: React.ReactNode;
 }) {
-  const [line, setLine] = useState({ pgn: mainPgn, label: title });
+  const [line, setLine] = useState({
+    pgn: mainPgn ?? "",
+    label: title,
+    /** 같은 수순을 다시 눌러도 보드를 새로 시작하기 위한 번호 */
+    id: 0,
+  });
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const show = (pgn: string, label: string) => {
-    setLine({ pgn, label: label || title });
+    setLine(({ id }) => ({ pgn, label: label || title, id: id + 1 }));
     setSheetOpen(true);
   };
 
+  if (!mainPgn) {
+    return <div className="mx-auto max-w-3xl px-4">{children}</div>;
+  }
+
+  const moves = movetext(line.pgn);
   const viewer = (
     <LineViewer
-      key={line.pgn}
+      key={line.id}
       pgn={line.pgn}
       header={
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">{line.label}</p>
-          <p className="break-words font-mono text-xs text-muted-foreground">
-            {line.pgn}
-          </p>
+          {moves && (
+            <p className="break-words font-mono text-xs text-muted-foreground">
+              {moves}
+            </p>
+          )}
         </div>
       }
     />
@@ -125,6 +139,32 @@ export function MoveLine({ children }: { children: string }) {
       <code className="cursor-pointer hover:ring-1 hover:ring-primary">
         {children}
       </code>
+    </button>
+  );
+}
+
+/** 본문에서 특정 배치나 수순을 문서 보드에 띄우는 버튼 (보드가 없으면 분석 보드로 이동) */
+export function BoardLine({
+  pgn,
+  children,
+}: {
+  pgn: string;
+  children: React.ReactNode;
+}) {
+  const context = useContext(DocBoardContext);
+  const ref = useRef<HTMLButtonElement>(null);
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className="my-1 inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1 text-left align-baseline [&_p]:m-0 text-sm font-medium hover:bg-muted"
+      onClick={() => {
+        if (context) context.show(pgn, ref.current?.textContent?.trim() ?? "");
+        else window.location.href = `/?pgn=${encodeURIComponent(pgn)}`;
+      }}
+    >
+      <LayoutGrid className="size-3.5 shrink-0 text-primary" />
+      {children}
     </button>
   );
 }

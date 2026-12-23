@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { GameTree, parsePgn } from "./tree";
+import { GameTree, parsePgn, movetext } from "./tree";
 
 describe("GameTree", () => {
   test("수를 두고 앞뒤로 이동", () => {
@@ -124,5 +124,22 @@ describe("그림 주석", () => {
     expect(parsePgn(tree.toPgn()).root.children[0].shapes).toEqual([
       { from: "c2", to: "c4", color: "blue" },
     ]);
+  });
+});
+
+describe("태그를 뺀 수순", () => {
+  test("맨 앞의 태그만 제거", () => {
+    expect(
+      movetext(
+        '[SetUp "1"][FEN "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"] 1. O-O',
+      ),
+    ).toBe("1. O-O");
+    expect(movetext('[SetUp "1"][FEN "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"]')).toBe(
+      "",
+    );
+    expect(movetext("1. e4 e5")).toBe("1. e4 e5");
+    expect(movetext("1. e4 { [%cal Ge2e4] } e5")).toBe(
+      "1. e4 { [%cal Ge2e4] } e5",
+    );
   });
 });

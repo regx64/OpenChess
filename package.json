@@ -17,6 +17,7 @@
     "analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build",
     "openings:build": "bun run bin/build-openings.ts",
     "openings:check": "bun run bin/check-openings.ts",
+    "wiki:check": "bun run bin/check-wiki.ts",
     "test": "bun test src"
   },
   "bin": {
