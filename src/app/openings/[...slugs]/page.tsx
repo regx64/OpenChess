@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { compileMDX } from "next-mdx-remote/rsc";
-import ChessDiagram from "@/components/openings/ChessDiagram";
-import remarkToc from "remark-toc";
-import remarkGfm from "remark-gfm";
-import remarkBreaks from "remark-breaks";
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { BookOpen, GitBranch, Puzzle, Repeat, Scale } from "lucide-react";
 import ViewTracker from "@/components/training/ViewTracker";
 import OpeningNote from "@/components/openings/OpeningNote";
@@ -27,6 +20,7 @@ import {
   type OpeningDetail,
 } from "@/lib/openingDetail";
 import { findDocForName } from "@/lib/docsIndex";
+import { DOC_PROSE_CLASS, renderDoc } from "@/lib/mdx";
 import { koreanName } from "@/lib/koName";
 import LineViewer from "@/components/board/LineViewer";
 import { DocBoardLayout, MoveLine } from "@/components/openings/DocBoard";
@@ -70,49 +64,6 @@ export async function generateMetadata({
     title: `${koreanName(entry.name)} (${entry.name})`,
     description: `${entry.eco} ${entry.name}: ${entry.pgn}`,
   };
-}
-
-/** 본문의 인라인 코드 중 `1. e4 ...` 형태의 수순은 누르면 문서 보드에서 재생 */
-function InlineCode({ children }: { children?: React.ReactNode }) {
-  if (typeof children === "string" && children.startsWith("1. ")) {
-    return <MoveLine>{children}</MoveLine>;
-  }
-  return <code>{children}</code>;
-}
-
-async function renderOpeningContent(source: string) {
-  const { content } = await compileMDX({
-    source,
-    components: {
-      ChessDiagram,
-      code: InlineCode,
-      // 모바일에서 넓은 표는 가로로 스크롤
-      table: (props: React.ComponentProps<"table">) => (
-        <div className="overflow-x-auto">
-          <table {...props} />
-        </div>
-      ),
-    },
-    options: {
-      parseFrontmatter: true,
-      mdxOptions: {
-        remarkPlugins: [remarkToc, remarkGfm, remarkBreaks],
-        rehypePlugins: [
-          rehypeSlug,
-          [
-            rehypeAutolinkHeadings,
-            {
-              properties: {
-                className: ["anchor"],
-              },
-            },
-          ],
-        ],
-      },
-    },
-  });
-
-  return content;
 }
 
 export default async function OpeningPage({ params }: OpeningPageProps) {
@@ -182,7 +133,7 @@ function OpeningTools({ name }: { name: string }) {
 
 /** 한국어 해설 문서 */
 async function DocPage({ doc }: { doc: OpeningDoc }) {
-  const content = await renderOpeningContent(await getOpeningSource(doc.slug));
+  const content = await renderDoc(await getOpeningSource(doc.slug));
   const entry =
     findBySlug(serverBook, doc.slug) ??
     serverBook.catalog().find((item) => item.name === doc.name);
@@ -226,9 +177,7 @@ async function DocPage({ doc }: { doc: OpeningDoc }) {
           </div>
         </header>
 
-        <div className="prose prose-slate max-w-none dark:prose-invert prose-code:break-words prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none">
-          {content}
-        </div>
+        <div className={DOC_PROSE_CLASS}>{content}</div>
 
         {detail && (
           <div className="mt-12 border-t pt-8">
