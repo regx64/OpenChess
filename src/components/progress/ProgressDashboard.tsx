@@ -44,7 +44,14 @@ type Metric = "learned" | "seen";
 /**
  * 정복 대시보드: 3,177개 오프닝 중 본 것·익힌 것·마스터한 것, ECO별 히트맵, 활동 기록, 다음 목표, 데이터 관리
  */
-export default function ProgressDashboard({ docs }: { docs: DocRef[] }) {
+export default function ProgressDashboard({
+  docs,
+  wikiUrls,
+}: {
+  docs: DocRef[];
+  /** 오프라인 준비 때 함께 저장할 백과 주소 */
+  wikiUrls: string[];
+}) {
   const book = useOpeningBook();
   const cards = cardsStore.use();
   const viewed = viewedStore.use();
@@ -374,7 +381,7 @@ export default function ProgressDashboard({ docs }: { docs: DocRef[] }) {
         </div>
       </section>
 
-      <DataManagement docs={docs} />
+      <DataManagement docs={docs} wikiUrls={wikiUrls} />
     </div>
   );
 }
@@ -428,7 +435,14 @@ function ActivityCalendar({
 }
 
 /** 백업·복원·오프라인 준비·앱 설치·초기화 */
-function DataManagement({ docs }: { docs: DocRef[] }) {
+function DataManagement({
+  docs,
+  wikiUrls,
+}: {
+  docs: DocRef[];
+  /** 오프라인 준비 때 함께 저장할 백과 주소 */
+  wikiUrls: string[];
+}) {
   const install = useInstallPrompt();
   const fileRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -462,6 +476,7 @@ function DataManagement({ docs }: { docs: DocRef[] }) {
       "/engine/stockfish-18-lite-single.js",
       "/engine/stockfish-18-lite-single.wasm",
       ...docs.map((doc) => `/openings/${doc.slug}`),
+      ...wikiUrls,
     ];
     setOffline({ done: 0, total: urls.length });
     const ok = await precacheForOffline(urls, (done, total) =>

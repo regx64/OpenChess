@@ -56,7 +56,13 @@ export default async function OpeningsIndexPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      <h1 className="text-3xl font-bold sm:text-4xl">오프닝</h1>
+      <Link
+        href="/wiki"
+        className="text-sm text-muted-foreground hover:underline"
+      >
+        ← 백과
+      </Link>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">오프닝</h1>
       <p className="mt-2 text-muted-foreground">
         이름 붙은 오프닝 {serverBook.catalog().length.toLocaleString()}개를 모두
         찾아볼 수 있고, 주요 오프닝 {docs.length}개는 한국어 해설이 있습니다.

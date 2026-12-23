@@ -56,6 +56,7 @@ DB나 로그인 없이 동작하며, 학습 기록·레퍼토리·설정은 모�
 
 ```
 openings/                 # 한국어 오프닝 해설 (MDX)
+wiki/                     # 백과 문서 (MDX, 분류별 폴더)
 public/
 ├── data/puzzles.json     # 오프닝별 퍼즐 (bin/build-puzzles.ts로 생성)
 ├── engine/               # Stockfish WASM (GPL-3, 별도 프로그램)
@@ -103,6 +104,7 @@ bun run start        # 빌드 결과 실행
 bun run type-check       # 타입 검사
 bun run test             # 단위 테스트 (수순 트리, PGN, 검색, 간격 반복, 함정·명국 검증 등)
 bun run openings:check   # 해설 문서의 frontmatter와 모든 수순 검사
+bun run wiki:check       # 백과 문서의 필수 항목·출처·배치·수순·링크 검사
 ```
 
 ### 데이터 다시 만들기
