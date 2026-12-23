@@ -9,9 +9,45 @@ export interface WikiCheckContext {
   games: Set<string>;
 }
 
+/** 캐슬링 권리에 필요한 킹과 룩의 자리 */
+const CASTLING_HOMES = {
+  K: ["e1", "h1"],
+  Q: ["e1", "a1"],
+  k: ["e8", "h8"],
+  q: ["e8", "a8"],
+} as const;
+
+/** chess.js가 걸러내지 않는, 실제로 나올 수 없는 배치의 이유 */
+function positionError(fen: string): string | null {
+  const chess = new Chess(fen);
+  const [, turn, castling] = fen.split(" ");
+  for (const [right, [king, rook]] of Object.entries(CASTLING_HOMES)) {
+    if (!castling.includes(right)) continue;
+    const color = right === right.toUpperCase() ? "w" : "b";
+    const at = (square: typeof king | typeof rook, type: string) => {
+      const piece = chess.get(square);
+      return piece?.type === type && piece.color === color;
+    };
+    if (!at(king, "k") || !at(rook, "r")) {
+      return `캐슬링 권리 ${right}에 맞는 킹과 룩이 제자리에 없음`;
+    }
+  }
+  const [king] = chess.findPiece({
+    type: "k",
+    color: turn === "w" ? "b" : "w",
+  });
+  if (chess.isAttacked(king, turn === "w" ? "w" : "b")) {
+    return "둘 차례가 아닌 쪽의 킹이 체크를 받고 있음";
+  }
+  return null;
+}
+
 /** PGN을 읽지 못하면 이유를, 문제가 없으면 null */
 function pgnError(pgn: string): string | null {
   try {
+    const fen = pgn.match(/\[FEN "([^"]*)"\]/)?.[1];
+    const error = fen && positionError(fen);
+    if (error) return error;
     new Chess().loadPgn(pgn);
     return null;
   } catch (error) {

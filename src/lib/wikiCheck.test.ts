@@ -71,6 +71,18 @@ describe("백과 문서 검사", () => {
       check({ board: '[SetUp "1"][FEN "8/8/8/3N4/8/8/8/8 w - - 0 1"]' }),
       "board",
     ));
+  test("룩 없는 캐슬링 권리", () =>
+    expectOne(
+      check({
+        board: '[SetUp "1"][FEN "4k3/8/8/8/8/8/8/4K3 w KQ - 0 1"] 1. O-O',
+      }),
+      "캐슬링",
+    ));
+  test("둘 차례가 아닌 쪽이 체크인 배치", () =>
+    expectOne(
+      check({ board: '[SetUp "1"][FEN "4k3/8/8/8/8/8/8/K3R3 w - - 0 1"]' }),
+      "체크",
+    ));
   test("보드에 둘 수 없는 수", () =>
     expectOne(check({ board: "1. e5" }), "board"));
   test("BoardLine에 둘 수 없는 수", () =>

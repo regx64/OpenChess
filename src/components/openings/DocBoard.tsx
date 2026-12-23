@@ -43,11 +43,16 @@ export function DocBoardLayout({
   title: string;
   children: React.ReactNode;
 }) {
-  const [line, setLine] = useState({ pgn: mainPgn ?? "", label: title });
+  const [line, setLine] = useState({
+    pgn: mainPgn ?? "",
+    label: title,
+    /** 같은 수순을 다시 눌러도 보드를 새로 시작하기 위한 번호 */
+    id: 0,
+  });
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const show = (pgn: string, label: string) => {
-    setLine({ pgn, label: label || title });
+    setLine(({ id }) => ({ pgn, label: label || title, id: id + 1 }));
     setSheetOpen(true);
   };
 
@@ -58,7 +63,7 @@ export function DocBoardLayout({
   const moves = movetext(line.pgn);
   const viewer = (
     <LineViewer
-      key={line.pgn}
+      key={line.id}
       pgn={line.pgn}
       header={
         <div className="min-w-0">
@@ -152,7 +157,7 @@ export function BoardLine({
     <button
       ref={ref}
       type="button"
-      className="inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1 text-left align-baseline text-sm font-medium hover:bg-muted"
+      className="my-1 inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1 text-left align-baseline [&_p]:m-0 text-sm font-medium hover:bg-muted"
       onClick={() => {
         if (context) context.show(pgn, ref.current?.textContent?.trim() ?? "");
         else window.location.href = `/?pgn=${encodeURIComponent(pgn)}`;
