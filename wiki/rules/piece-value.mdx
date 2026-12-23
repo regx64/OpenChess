@@ -1,0 +1,63 @@
+---
+title: 기물의 가치
+name: Piece Values
+summary: 폰 1, 나이트 3, 비숍 3, 룩 5, 퀸 9로 어림하는 관례입니다. 교환이 이득인지 따질 때 쓰며, 규정이나 승패 판정과는 관계없습니다.
+order: 12
+aliases: ["기물 점수", "말 점수"]
+board: '[SetUp "1"][FEN "k7/8/8/8/3Q4/8/8/7K w - - 0 1"] { [%csl Gd1,Gd2,Gd3,Gd5,Gd6,Gd7,Gd8,Ga4,Gb4,Gc4,Ge4,Gf4,Gg4,Gh4,Ga1,Gb2,Gc3,Ge5,Gf6,Gg7,Gh8,Ga7,Gb6,Gc5,Ge3,Gf2,Gg1] }'
+related: ["rules/piece-movement", "rules/promotion"]
+games: ["opera-game", "immortal-game"]
+sources:
+  - title: Chess piece relative value, Wikipedia
+    url: https://en.wikipedia.org/wiki/Chess_piece_relative_value
+  - title: José Raúl Capablanca, Chess Fundamentals, 5절 (Project Gutenberg)
+    url: https://www.gutenberg.org/ebooks/33870
+---
+
+## 가장 널리 쓰는 값
+
+| 기물   | 값  |
+| ------ | --- |
+| 폰     | 1   |
+| 나이트 | 3   |
+| 비숍   | 3   |
+| 룩     | 5   |
+| 퀸     | 9   |
+
+이 값은 **관례이며 규정이 아닙니다.** FIDE 규정에는 기물의 점수가 없고, 점수를 합산해 승패를 정하지도 않습니다. 킹은 잡히거나 교환할 수 없으므로 값을 매기지 않습니다.
+
+## 쓰는 법
+
+주고받는 기물의 값을 비교합니다. 룩(5)을 주고 비숍(3)을 잡으면 2만큼 손해입니다. 나이트(3)를 주고 폰 세 개(3)를 잡으면 값은 같습니다.
+
+움직임의 차이가 값에 드러납니다. 빈 보드의 d4에서 갈 수 있는 칸은 퀸 27칸, 룩 14칸, 비숍 13칸, 나이트 8칸입니다. 비숍은 나이트보다 멀리 가지만 한 가지 색 칸만 다닙니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "k7/8/8/8/3Q4/8/8/7K w - - 0 1"] { [%csl Gd1,Gd2,Gd3,Gd5,Gd6,Gd7,Gd8,Ga4,Gb4,Gc4,Ge4,Gf4,Gg4,Gh4,Ga1,Gb2,Gc3,Ge5,Gf6,Gg7,Gh8,Ga7,Gb6,Gc5,Ge3,Gf2,Gg1] }'>
+  d4에서 퀸이 갈 수 있는 칸 보기
+</BoardLine>
+
+<BoardLine pgn='[SetUp "1"][FEN "k7/8/8/8/3N4/8/8/7K w - - 0 1"] { [%csl Gb3,Gb5,Gc2,Gc6,Ge2,Ge6,Gf3,Gf5] }'>
+  d4에서 나이트가 갈 수 있는 칸 보기
+</BoardLine>
+
+## 값은 사람마다 다르다
+
+세계 챔피언들이 제시한 값도 조금씩 다릅니다. 연도는 Wikipedia에 정리된 것을 따랐습니다.
+
+| 선수                            | 연도 | 나이트 | 비숍 | 룩  | 퀸   |
+| ------------------------------- | ---- | ------ | ---- | --- | ---- |
+| 에마누엘 라스커(Emanuel Lasker) | 1934 | 3      | 3    | 5   | 9~10 |
+| 바비 피셔(Bobby Fischer)        | 1972 | 3      | 3.25 | 5   | 9    |
+| 가리 카스파로프(Garry Kasparov) | 1986 | 3      | 3.15 | 4.5 | 9    |
+
+호세 라울 카파블랑카(José Raúl Capablanca)는 『Chess Fundamentals』에서 완전하고 정확한 표는 없다며 기물을 하나씩 견주었습니다. 비숍과 나이트는 이론상 같은 값으로 보되 대부분의 경우 비숍이 낫다고 했고, 룩은 나이트와 폰 둘, 또는 비숍과 폰 둘만큼이라고 했습니다.
+
+## 합계가 맞지 않을 때
+
+값을 더한 결과와 실제 힘은 다를 수 있습니다. 카파블랑카는 룩 둘이 나이트 둘과 비숍 하나보다 조금 약하다고 했습니다. 표대로 더하면 10 대 9로 룩 둘이 앞서는 조합입니다.
+
+기물이 놓인 자리도 중요합니다. 오페라 게임에서 백은 퀸을 내주고 바로 다음 수에 체크메이트했습니다.
+
+<BoardLine pgn="1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#">
+  오페라 게임의 체크메이트 보기
+</BoardLine>
