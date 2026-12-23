@@ -5,9 +5,9 @@ const withBundleAnalyzer = require("@next/bundle-analyzer")({
 
 /** @type {import('next').NextConfig} */
 const nextConfig: import("next").NextConfig = {
-  // 오프닝 문서(openings/*.mdx)를 런타임에 읽으므로 standalone 출력에 포함
+  // 오프닝 문서(openings/*.mdx)와 본문의 용어 풀이(wiki/)를 런타임에 읽으므로 standalone 출력에 포함
   outputFileTracingIncludes: {
-    "/openings/[...slugs]": ["./openings/**/*"],
+    "/openings/[...slugs]": ["./openings/**/*", "./wiki/**/*"],
     "/openings": ["./openings/**/*"],
     "/": ["./openings/**/*"],
   },

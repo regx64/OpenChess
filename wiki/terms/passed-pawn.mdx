@@ -1,0 +1,37 @@
+---
+title: 통과 폰
+name: "Passed pawn"
+group: 폰 구조
+summary: 앞쪽의 같은 파일과 양옆 파일에 상대 폰이 없어서, 승격을 막을 상대 폰이 없는 폰입니다.
+order: 5
+aliases: ["패스트 폰", "통과한 폰", "Passer"]
+board: '[SetUp "1"][FEN "4k3/5ppp/8/1P6/8/8/5PPP/4K3 w - - 0 1"] { [%csl Gb5][%cal Gb5b8] }'
+related: ["terms/square-rule", "terms/key-squares", "rules/promotion"]
+openings: ["grunfeld-defense", "benoni-defense"]
+sources:
+  - title: "Wikipedia, Passed pawn"
+    url: https://en.wikipedia.org/wiki/Passed_pawn
+  - title: "Wikipedia, Glossary of chess (passed pawn, connected passed pawns)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+상대는 기물로만 통과 폰을 막을 수 있습니다. 폰 하나를 막느라 기물이 묶이므로 기물이 적은 엔드게임으로 갈수록 가치가 커집니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/5ppp/8/1P6/8/8/5PPP/4K3 w - - 0 1"] { [%csl Gb5][%cal Gb5b8] }'>
+  b5의 통과 폰 보기
+</BoardLine>
+
+위 배치에서 흑 킹이 b폰을 막으러 가면 백 킹은 그 사이에 킹사이드의 흑 폰을 잡으러 갈 수 있습니다.
+
+## 더 강한 통과 폰
+
+- **보호받는 통과 폰**: 자기 폰이 지켜 주는 통과 폰입니다.
+- **연결된 통과 폰**: 옆 파일에 나란히 있는 통과 폰 둘입니다. 서로를 지키며 함께 나아갑니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/6pp/8/2PP4/8/8/6PP/4K3 w - - 0 1"] { [%csl Gc5,Gd5] }'>
+  연결된 통과 폰 보기
+</BoardLine>
+
+## 막는 방법
+
+바로 앞 칸을 기물로 막습니다. 킹만으로 따라잡을 수 있는지는 <Term id="square-rule">정사각형 법칙</Term>으로 금방 알 수 있습니다.

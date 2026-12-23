@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "OpenChess — 모든 체스 오프닝",
     short_name: "OpenChess",
     description:
-      "체스 규칙을 찾아보는 백과와, 3,177개 오프닝을 찾고 익히는 학습 도구",
+      "체스 규칙과 용어를 찾아보는 백과와, 3,177개 오프닝을 찾고 익히는 학습 도구",
     start_url: "/",
     scope: "/",
     display: "standalone",

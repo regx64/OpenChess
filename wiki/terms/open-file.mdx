@@ -1,0 +1,38 @@
+---
+title: 열린 파일
+name: "Open file"
+group: 전략
+summary: 어느 쪽 폰도 없는 세로줄입니다. 룩과 퀸이 상대 진영으로 들어가는 길이 됩니다.
+order: 10
+aliases: ["오픈 파일", "반열린 파일", "세미 오픈 파일", "Half-open file"]
+board: '[SetUp "1"][FEN "3r2k1/pp3ppp/8/8/8/8/PP3PPP/4R1K1 w - - 0 1"] { [%cal Ge1e7] } 1. Re7 Rb8 2. Rd7'
+related: ["terms/battery", "terms/backward-pawn", "terms/outpost"]
+openings: ["sicilian-defense", "scotch-game"]
+sources:
+  - title: "Wikipedia, Open file"
+    url: https://en.wikipedia.org/wiki/Open_file
+  - title: "Wikipedia, Half-open file"
+    url: https://en.wikipedia.org/wiki/Half-open_file
+  - title: "Wikipedia, Glossary of chess (open file, half-open file)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+한쪽 폰만 없으면 반열린 파일(half-open file)이라고 하고, 폰이 없는 쪽이 주로 이용합니다. 문서에 따라 '열린 열', '반개방 파일'이라고도 씁니다.
+
+## 일곱 번째 랭크로 들어가기
+
+열린 파일에 룩을 놓는 목표는 상대 진영의 일곱째나 여덟째 랭크에 들어가는 것입니다. 백 룩이 e7에 가면 아직 움직이지 않은 흑 폰들을 옆에서 공격합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "3r2k1/pp3ppp/8/8/8/8/PP3PPP/4R1K1 w - - 0 1"] 1. Re7 Rb8 2. Rd7'>
+  e파일로 침투하기
+</BoardLine>
+
+상대도 같은 파일에 룩을 놓으면 두 룩을 겹치거나 퀸을 보태 <Term id="battery">배터리</Term>를 만들어 겨룹니다.
+
+## 반열린 파일
+
+시실리안 디펜스에서는 백이 d파일을, 흑이 c파일을 반열린 파일로 얻습니다. 백은 d파일에서 흑의 d폰을, 흑은 c파일에서 백의 퀸사이드를 압박합니다.
+
+<BoardLine pgn="1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4">
+  시실리안의 반열린 파일 보기
+</BoardLine>

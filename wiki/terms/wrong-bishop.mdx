@@ -1,0 +1,37 @@
+---
+title: 잘못된 색 비숍
+name: "Wrong bishop"
+group: 엔드게임
+summary: 가장자리 폰이 승격할 칸과 색이 달라 그 칸을 다스리지 못하는 비숍입니다.
+order: 8
+aliases: ["색이 다른 비숍", "잘못된 비숍", "Wrong rook pawn"]
+board: '[SetUp "1"][FEN "7k/8/7P/6K1/8/3B4/8/8 w - - 0 1"] { [%csl Rh8] } 1. Kg6 Kg8 2. Be4 Kh8 3. Bd5'
+related: ["terms/key-squares", "rules/stalemate", "rules/draws"]
+sources:
+  - title: "Wikipedia, Wrong bishop"
+    url: https://en.wikipedia.org/wiki/Wrong_bishop
+  - title: "Wikipedia, Wrong rook pawn"
+    url: https://en.wikipedia.org/wiki/Wrong_rook_pawn
+  - title: "Wikipedia, Glossary of chess (wrong rook pawn)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+비숍과 폰을 더 가졌는데도 비기는 대표적인 경우입니다. a파일이나 h파일의 폰에서만 문제가 됩니다.
+
+## 구석에서 쫓아낼 수 없다
+
+백 비숍은 밝은 칸으로 다니고, 폰이 승격할 h8은 어두운 칸입니다. 흑 킹이 구석을 차지하면 비숍은 h8을 공격할 수 없습니다. 백 킹이 다가가면 흑은 g8과 h8을 오가고, 억지로 막으면 [스테일메이트](/wiki/rules/stalemate)가 됩니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "7k/8/7P/6K1/8/3B4/8/8 w - - 0 1"] 1. Kg6 Kg8 2. Be4 Kh8 3. Bd5'>
+  비기는 배치 보기
+</BoardLine>
+
+비숍이 h8과 같은 어두운 칸으로 다니면 이깁니다. 구석의 킹을 비숍으로 체크할 수 있기 때문입니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "7k/8/7P/6K1/8/4B3/8/8 w - - 0 1"] 1. Kg6 Kg8 2. h7+ Kh8 3. Bd4#'>
+  맞는 색 비숍으로 이기기
+</BoardLine>
+
+## 활용
+
+불리한 쪽은 기물을 희생해서라도 이 엔드게임으로 들어가 비길 수 있습니다. 앞선 쪽은 마지막 폰이 a폰이나 h폰만 남는 교환을 하기 전에 비숍의 색을 확인해야 합니다.

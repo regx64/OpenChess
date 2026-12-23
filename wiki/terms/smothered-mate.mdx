@@ -1,0 +1,38 @@
+---
+title: 스머더드 메이트
+name: "Smothered mate"
+group: 전술
+summary: 자기 기물에 둘러싸여 움직일 칸이 없는 킹을 나이트로 체크메이트하는 형태입니다.
+order: 12
+aliases: ["질식 메이트", "필리도르의 유산"]
+board: '[SetUp "1"][FEN "r4r1k/6pp/8/6N1/2Q5/8/6PP/6K1 w - - 0 1"] 1. Nf7+ Kg8 2. Nh6+ Kh8 3. Qg8+ Rxg8 4. Nf7#'
+related:
+  ["terms/discovered-attack", "terms/sacrifice", "rules/check-and-checkmate"]
+openings: ["caro-kann-defense"]
+sources:
+  - title: "Wikipedia, Smothered mate"
+    url: https://en.wikipedia.org/wiki/Smothered_mate
+  - title: "Wikipedia, Glossary of chess (smothered mate)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+나이트는 다른 기물을 뛰어넘으므로 막을 방법이 없습니다. 킹을 둘러싸는 데 기물이 셋이면 되는 구석에서 주로 나옵니다.
+
+## 필리도르의 메이트
+
+1. 나이트가 f7에서 체크합니다. 흑 룩이 나이트를 잡으면 백 퀸이 되잡으므로, 흑이 킹을 g8로 피했다고 합시다.
+2. 나이트가 h6으로 가면 나이트와 퀸이 함께 체크하는 더블 체크입니다. 킹은 h8로 돌아갑니다.
+3. 백이 퀸을 g8에 희생합니다. 나이트가 g8을 지키므로 흑은 룩으로 잡아야 합니다.
+4. 룩이 킹의 마지막 도망갈 칸을 막았고, 나이트가 f7에서 체크메이트합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "r4r1k/6pp/8/6N1/2Q5/8/6PP/6K1 w - - 0 1"] 1. Nf7+ Kg8 2. Nh6+ Kh8 3. Qg8+ Rxg8 4. Nf7#'>
+  필리도르의 메이트 보기
+</BoardLine>
+
+## 오프닝에서 나오는 예
+
+카로칸 디펜스에서 흑이 킹 나이트를 서둘러 꺼내면 여섯 수 만에 끝날 수 있습니다. e7 폰은 e2 퀸 때문에 <Term id="pin">핀</Term>에 걸려 있어 d6의 나이트를 잡지 못합니다.
+
+<BoardLine pgn="1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Qe2 Ngf6 6. Nd6#">
+  카로칸의 스머더드 메이트 보기
+</BoardLine>

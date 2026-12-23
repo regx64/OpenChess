@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | OpenChess",
   },
   description:
-    "체스 규칙을 찾아보는 백과와, 3,177개 오프닝을 찾고 익히는 학습 도구",
+    "체스 규칙과 용어를 찾아보는 백과와, 3,177개 오프닝을 찾고 익히는 학습 도구",
   keywords: ["chess", "openings", "체스", "오프닝", "레퍼토리", "트레이너"],
   applicationName: "OpenChess",
   appleWebApp: {
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     url: "https://open-chess-7hbw.vercel.app",
     title: "OpenChess",
     description:
-      "체스 규칙을 찾아보는 백과와, 3,177개 오프닝을 찾고 익히는 학습 도구",
+      "체스 규칙과 용어를 찾아보는 백과와, 3,177개 오프닝을 찾고 익히는 학습 도구",
     siteName: "OpenChess",
   },
   robots: {

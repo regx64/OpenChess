@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listWikiDocs } from "@/lib/wiki";
-import { WIKI_CATEGORIES, wikiHref } from "@/lib/wikiDoc";
+import { groupWikiDocs, WIKI_CATEGORIES, wikiHref } from "@/lib/wikiDoc";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -47,24 +47,29 @@ export default async function WikiCategoryPage({ params }: Props) {
       <h1 className="mt-4 text-3xl font-bold sm:text-4xl">{category.label}</h1>
       <p className="mt-2 text-muted-foreground">{category.description}</p>
 
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-        {docs.map((doc) => (
-          <li key={doc.slug}>
-            <Link
-              href={wikiHref(doc)}
-              className="block h-full rounded-lg border p-4 hover:bg-muted"
-            >
-              <span className="font-semibold">{doc.title}</span>
-              <span className="block text-sm text-muted-foreground">
-                {doc.name}
-              </span>
-              <span className="mt-2 block text-sm text-muted-foreground">
-                {doc.summary}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {groupWikiDocs(docs).map(({ label, docs }) => (
+        <section key={label} className={label ? "mt-10" : "mt-6"}>
+          {label && <h2 className="mb-3 text-2xl font-bold">{label}</h2>}
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {docs.map((doc) => (
+              <li key={doc.slug}>
+                <Link
+                  href={wikiHref(doc)}
+                  className="block h-full rounded-lg border p-4 hover:bg-muted"
+                >
+                  <span className="font-semibold">{doc.title}</span>
+                  <span className="block text-sm text-muted-foreground">
+                    {doc.name}
+                  </span>
+                  <span className="mt-2 block text-sm text-muted-foreground">
+                    {doc.summary}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

@@ -1,0 +1,44 @@
+---
+title: 핵심 칸
+name: "Key squares"
+group: 엔드게임
+summary: 자기 킹이 들어가면 폰 승격 같은 이득을 강제로 얻을 수 있는 칸입니다.
+order: 3
+aliases: ["키 스퀘어", "중요 칸", "Critical square"]
+board: '[SetUp "1"][FEN "4k3/8/8/4K3/4P3/8/8/8 w - - 0 1"] { [%csl Gd6,Ge6,Gf6] } 1. Ke6'
+related: ["terms/opposition", "terms/square-rule", "rules/promotion"]
+sources:
+  - title: "Wikipedia, Key square"
+    url: https://en.wikipedia.org/wiki/Key_square
+  - title: "Wikipedia, King and pawn versus king endgame"
+    url: https://en.wikipedia.org/wiki/King_and_pawn_versus_king_endgame
+  - title: "Wikipedia, Glossary of chess (key square)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+킹과 폰 하나로 킹을 상대할 때, 백 킹이 핵심 칸에 들어가면 누가 둘 차례이든 폰을 승격시킬 수 있습니다. 물론 그 뒤에도 정확히 두어야 합니다.
+
+## 위치 외우기
+
+| 백 폰의 자리 | 핵심 칸                                       |
+| ------------ | --------------------------------------------- |
+| 2~4번째 랭크 | 폰의 두 칸 앞과 그 양옆, 모두 3칸             |
+| 5~6번째 랭크 | 폰의 한 칸 앞과 두 칸 앞, 각각의 양옆까지 6칸 |
+| a파일        | b7, b8                                        |
+| h파일        | g7, g8                                        |
+
+e4 폰의 핵심 칸은 d6, e6, f6입니다. 백이 둘 차례이면 킹이 e6으로 들어가 이깁니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/8/8/4K3/4P3/8/8/8 w - - 0 1"] { [%csl Gd6,Ge6,Gf6] } 1. Ke6 Kf8 2. Kd7 Kf7 3. e5'>
+  핵심 칸에 들어가기
+</BoardLine>
+
+흑이 둘 차례이면 `1...Ke7`로 <Term id="opposition">오포지션</Term>을 잡아 세 칸을 모두 지키고 비깁니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1"] { [%csl Gd6,Ge6,Gf6] } 1... Ke7 2. Kf5 Kf7'>
+  핵심 칸 지키기
+</BoardLine>
+
+## 기억할 점
+
+킹이 폰보다 앞에 서야 합니다. 폰부터 밀면 핵심 칸도 앞으로 옮겨 가 킹이 들어가기 어려워집니다.

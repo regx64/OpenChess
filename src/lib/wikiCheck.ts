@@ -1,5 +1,5 @@
 import { Chess } from "chess.js";
-import type { WikiDoc } from "./wikiDoc";
+import { TERM_GROUPS, type WikiDoc } from "./wikiDoc";
 
 /** 링크가 실제 대상을 가리키는지 확인할 때 쓰는 목록 */
 export interface WikiCheckContext {
@@ -59,6 +59,28 @@ const isHttpUrl = (value: unknown) =>
   typeof value === "string" &&
   /^https?:$/.test(URL.canParse(value) ? new URL(value).protocol : "");
 
+/** 본문의 <Term>이 있는 용어를 가리키는지 검사합니다 (오프닝 해설과 백과가 함께 씀) */
+export function checkTerms(content: string, docs: Set<string>): string[] {
+  const errors: string[] = [];
+  for (const { index } of content.matchAll(/<Term\b/g)) {
+    const id = content
+      .slice(index)
+      .match(/^<Term id="([^"]+)">[^<]+<\/Term>/)?.[1];
+    if (!id) {
+      errors.push('Term은 <Term id="...">이름</Term> 형식으로 써야 함');
+    } else if (!docs.has(`terms/${id}`)) {
+      errors.push(`없는 용어: terms/${id}`);
+    }
+  }
+  if (/^#+ .*<Term\b/m.test(content)) {
+    errors.push("제목에는 Term을 쓸 수 없음");
+  }
+  if (/\[[^\]\n]*<Term\b[^\]\n]*\]\(/.test(content)) {
+    errors.push("링크 안에는 Term을 쓸 수 없음");
+  }
+  return errors;
+}
+
 /** 문서 하나를 검사해 오류 목록을 돌려줍니다 */
 export function checkWikiDoc(
   doc: WikiDoc,
@@ -75,6 +97,9 @@ export function checkWikiDoc(
   }
   if (doc.category === "terms" && doc.summary.length > 80) {
     errors.push(`용어의 summary는 80자 이하 (지금 ${doc.summary.length}자)`);
+  }
+  if (doc.category === "terms" && !TERM_GROUPS.includes(doc.group ?? "")) {
+    errors.push(`'group'은 다음 중 하나여야 함: ${TERM_GROUPS.join(", ")}`);
   }
   if (doc.category === "players" && !doc.years) errors.push("'years' 없음");
 
@@ -123,6 +148,7 @@ export function checkWikiDoc(
     (m) => m[1],
   );
   missing("문서", inline, context.docs);
+  errors.push(...checkTerms(content, context.docs));
   missing("오프닝 문서", doc.openings, context.openings);
   missing("명국", doc.games, context.games);
 

@@ -1,0 +1,38 @@
+---
+title: 포크
+name: "Fork"
+group: 전술
+summary: 기물 하나가 상대 기물 둘 이상을 한 번에 공격하는 전술입니다.
+order: 1
+aliases: ["더블 어택", "Double attack"]
+board: '[SetUp "1"][FEN "6k1/5ppp/8/3q1N2/8/8/5PPP/6K1 w - - 0 1"] { [%cal Gf5e7,Re7g8,Re7d5] } 1. Ne7+ Kf8 2. Nxd5'
+related:
+  ["terms/skewer", "terms/discovered-attack", "rules/check-and-checkmate"]
+sources:
+  - title: "Wikipedia, Fork (chess)"
+    url: https://en.wikipedia.org/wiki/Fork_(chess)
+  - title: "Wikipedia, Glossary of chess (fork, double attack)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+상대는 한 번에 하나만 피할 수 있으므로 나머지 하나를 잃기 쉽습니다. 공격받는 기물 가운데 킹이 있으면 더 강합니다. 체크부터 풀어야 해서 다른 기물을 구할 시간이 없기 때문입니다.
+
+## 나이트 포크
+
+백 나이트가 e7로 들어가 체크하면서 d5의 퀸을 함께 공격합니다. 킹이 피하면 퀸을 잡습니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "6k1/5ppp/8/3q1N2/8/8/5PPP/6K1 w - - 0 1"] 1. Ne7+ Kf8 2. Nxd5'>
+  킹과 퀸을 거는 포크 보기
+</BoardLine>
+
+나이트의 포크가 가장 자주 나오지만 폰, 킹을 포함해 어떤 기물로도 할 수 있습니다. 폰은 값이 가장 작아서, 폰에게 포크를 당한 쪽은 기물이 보호받고 있어도 손해를 봅니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "6k1/5ppp/3b1n2/8/3PP3/8/5PPP/1NB3K1 w - - 0 1"] 1. e5'>
+  폰 포크 보기
+</BoardLine>
+
+## 막는 방법
+
+- 공격한 기물을 잡습니다.
+- 공격받은 기물 하나를 움직이면서 체크하거나 더 큰 위협을 만들고, 그 사이에 남은 기물을 구합니다.
+- 한 기물을 피하면서 다른 기물을 지킬 수 있는지 봅니다.

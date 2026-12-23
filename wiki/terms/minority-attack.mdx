@@ -1,0 +1,38 @@
+---
+title: 마이너리티 어택
+name: "Minority attack"
+group: 폰 구조
+summary: 자기 폰이 더 적은 쪽에서 폰을 밀어, 상대의 많은 폰에 약점을 만드는 전략입니다.
+order: 9
+aliases: ["소수 폰 공격", "소수파 공격"]
+board: '[SetUp "1"][FEN "r4rk1/pp3ppp/2p5/3p4/1P1P4/4P3/P4PPP/1R3RK1 w - - 0 1"] { [%cal Gb4b5] } 1. b5 Rac8 2. bxc6 bxc6'
+related: ["terms/backward-pawn", "terms/open-file", "terms/pawn-structure"]
+openings: ["queens-gambit-declined", "caro-kann-defense"]
+sources:
+  - title: "Wikipedia, Minority attack"
+    url: https://en.wikipedia.org/wiki/Minority_attack
+  - title: "Wikipedia, Pawn structure"
+    url: https://en.wikipedia.org/wiki/Pawn_structure
+  - title: "Wikipedia, Glossary of chess (minority attack)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+체크메이트나 기물 이득을 바로 노리는 공격이 아닙니다. 폰을 교환해 상대에게 <Term id="isolated-pawn">고립 폰</Term>이나 <Term id="backward-pawn">뒤처진 폰</Term>을 남기는 것이 목적입니다.
+
+## 카를스바트 구조의 b폰
+
+퀸사이드에서 백 폰은 a폰과 b폰 둘, 흑 폰은 a, b, c폰 셋입니다. 백이 b5로 밀어 c6에서 교환하면 흑에게는 c6의 뒤처진 폰이 남습니다. 백은 <Term id="open-file">반열린 파일</Term>인 c파일로 룩을 보내 그 폰을 공격합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "r4rk1/pp3ppp/2p5/3p4/1P1P4/4P3/P4PPP/1R3RK1 w - - 0 1"] 1. b5 Rac8 2. bxc6 bxc6 3. Rfc1'>
+  b5로 약점 만들기
+</BoardLine>
+
+흑이 b5에서 먼저 잡으면 이번에는 d5 폰이 고립됩니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "r4rk1/pp3ppp/2p5/3p4/1P1P4/4P3/P4PPP/1R3RK1 w - - 0 1"] 1. b5 cxb5 2. Rxb5'>
+  흑이 b5에서 잡을 때 보기
+</BoardLine>
+
+## 준비와 대응
+
+백은 밀기 전에 룩을 b파일에 놓습니다. 흑은 퀸사이드에서 버티면서 킹사이드 공격으로 <Term id="counterplay">반격</Term>합니다. 퀸스 갬빗 거절 교환 변형에서 자주 볼 수 있습니다.

@@ -1,0 +1,33 @@
+---
+title: 폰 구조
+name: "Pawn structure"
+group: 폰 구조
+summary: 보드 위 폰들의 배치입니다. 폰은 잘 움직이지 않으므로 게임의 계획을 크게 좌우합니다.
+order: 1
+aliases: ["폰 골격", "폰 스트럭처", "Pawn skeleton"]
+board: '[SetUp "1"][FEN "4k3/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/4K3 w - - 0 1"] { [%cal Gb2b4,Ge3e4] }'
+related: ["terms/isolated-pawn", "terms/pawn-chain", "terms/pawn-break"]
+openings: ["queens-gambit-declined", "french-defense"]
+sources:
+  - title: "Wikipedia, Pawn structure"
+    url: https://en.wikipedia.org/wiki/Pawn_structure
+  - title: "Wikipedia, Glossary of chess (pawn structure)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+폰은 기물 가운데 가장 느리고 뒤로 가지 못합니다. 그래서 폰의 모양은 오래 남고, 어느 파일이 열리는지와 어느 칸이 약한지를 정합니다. 폰 골격(pawn skeleton)이라고도 합니다.
+
+## 모양이 계획을 정한다
+
+아래는 퀸스 갬빗 거절에서 자주 나오는 카를스바트 구조입니다. 백은 b폰을 앞세우는 <Term id="minority-attack">마이너리티 어택</Term>이나 e3-e4를 계획하고, 흑은 e4 칸에 기물을 놓거나 킹사이드에서 공격합니다. 다른 오프닝에서 시작했어도 폰 구조가 같으면 비슷한 계획을 쓸 수 있습니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/4K3 w - - 0 1"] { [%cal Gb2b4,Ge3e4] }'>
+  카를스바트 구조 보기
+</BoardLine>
+
+## 약점의 종류
+
+<Term id="isolated-pawn">고립 폰</Term>, <Term id="doubled-pawns">더블 폰</Term>
+, <Term id="backward-pawn">뒤처진 폰</Term>, <Term id="hole">구멍</Term>은 한번
+생기면 없애기 어렵습니다. 하지만 약점이 있다고 곧 나쁜 배치는 아닙니다. 기물이
+얼마나 활발한지, 상대가 그 약점을 공격할 수 있는지를 함께 봐야 합니다.
