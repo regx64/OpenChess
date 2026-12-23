@@ -1,0 +1,40 @@
+---
+title: 고립 폰
+name: "Isolated pawn"
+group: 폰 구조
+summary: 양옆 파일에 자기 편 폰이 없는 폰입니다. 다른 폰이 지켜 줄 수 없어 기물로 지켜야 합니다.
+order: 2
+aliases: ["고립된 폰", "고립 퀸 폰", "IQP", "아이솔라니", "Isolani"]
+board: '[SetUp "1"][FEN "4k3/pp3ppp/4p3/8/3P4/8/PP3PPP/4K3 w - - 0 1"] { [%csl Gd4,Rd5] }'
+related: ["terms/backward-pawn", "terms/outpost", "terms/hanging-pawns"]
+openings: ["tarrasch-defense", "caro-kann-defense", "queens-gambit-accepted"]
+sources:
+  - title: "Wikipedia, Isolated pawn"
+    url: https://en.wikipedia.org/wiki/Isolated_pawn
+  - title: "Wikipedia, Glossary of chess (isolated pawn, isolani)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+d파일의 고립 폰은 따로 고립 퀸 폰(IQP) 또는 아이솔라니(isolani)라고 부릅니다. 퀸스 갬빗과 카로칸 디펜스 등 여러 오프닝에서 나옵니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/pp3ppp/4p3/8/3P4/8/PP3PPP/4K3 w - - 0 1"] { [%csl Gd4,Rd5] }'>
+  d4의 고립 폰 보기
+</BoardLine>
+
+## 약점
+
+- 공격받으면 기물이 지켜야 하므로 그 기물이 묶입니다.
+- 바로 앞 칸은 폰으로 공격할 수 없어 상대의 <Term id="outpost">아웃포스트</Term>가 되기 쉽습니다.
+- 기물이 줄어드는 엔드게임일수록 부담이 커집니다.
+
+## 강점
+
+양옆 파일이 열리거나 반쯤 열려서 룩과 퀸이 나갈 길이 생깁니다. 비숍도 자기 폰에 막히지 않습니다. 그래서 기물이 많은 미들게임에서는 고립 퀸 폰을 가진 쪽이 공격하기 좋습니다.
+
+타라시 디펜스에서 흑은 활발한 기물을 얻으려고 d5의 고립 폰을 받아들입니다.
+
+<BoardLine pgn="1. d4 d5 2. c4 e6 3. Nc3 c5 4. cxd5 exd5 5. Nf3 Nc6 6. g3 Nf6 7. Bg2 Be7 8. O-O O-O 9. dxc5 Bxc5">
+  타라시 디펜스의 고립 폰 보기
+</BoardLine>
+
+상대는 고립 폰 앞을 기물로 막고 기물을 교환해 엔드게임으로 가려고 합니다.

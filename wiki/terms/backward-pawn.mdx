@@ -1,0 +1,35 @@
+---
+title: 뒤처진 폰
+name: "Backward pawn"
+group: 폰 구조
+summary: 옆 파일의 자기 폰보다 뒤에 남아 폰의 보호를 받지 못하고, 앞으로 나가기도 어려운 폰입니다.
+order: 4
+aliases: ["백워드 폰", "후진 폰"]
+board: '[SetUp "1"][FEN "3r4/pp2kppp/3p4/4p3/4P3/8/PPP2PPP/3RK3 w - - 0 1"] { [%csl Rd6,Gd5][%cal Gd1d6] }'
+related: ["terms/hole", "terms/isolated-pawn", "terms/open-file"]
+openings: ["sicilian-defense-najdorf-variation"]
+sources:
+  - title: "Wikipedia, Backward pawn"
+    url: https://en.wikipedia.org/wiki/Backward_pawn
+  - title: "Wikipedia, Glossary of chess (backward pawn)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+아래에서 흑의 d6 폰은 e5 폰보다 뒤에 있습니다. 앞으로 나가면 e4 폰이 지키는 d5에서 잡힙니다. 백은 <Term id="open-file">반열린 파일</Term>인 d파일에 룩을 놓고 이 폰을 공격합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "3r4/pp2kppp/3p4/4p3/4P3/8/PPP2PPP/3RK3 w - - 0 1"] { [%csl Rd6,Gd5][%cal Gd1d6] }'>
+  d6의 뒤처진 폰 보기
+</BoardLine>
+
+## 왜 약한가
+
+- 기물로 계속 지켜야 해서 그 기물이 다른 일을 하지 못합니다.
+- 바로 앞 칸이 <Term id="hole">구멍</Term>이 됩니다. 상대가 그 칸에 나이트를 놓으면 룩의 공격까지 막아 주므로, 폰을 밀어내기 더 어려워집니다.
+
+## 감수하는 경우
+
+시실리안 디펜스 나이도르프 변형에서 흑은 `...e5`를 두어 d6 폰을 뒤에 남기는 대신 중앙과 활발한 기물을 얻습니다. 흑이 `...d5`를 안전하게 두면 약점은 사라집니다.
+
+<BoardLine pgn="1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5">
+  나이도르프 변형의 d6 폰 보기
+</BoardLine>

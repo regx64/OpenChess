@@ -6,6 +6,9 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import ChessDiagram from "@/components/openings/ChessDiagram";
 import { MoveLine } from "@/components/openings/DocBoard";
+import TermLink from "@/components/wiki/TermLink";
+import { listWikiDocs } from "@/lib/wiki";
+import { wikiHref } from "@/lib/wikiDoc";
 
 /** 문서 본문을 감싸는 글 스타일 */
 export const DOC_PROSE_CLASS =
@@ -24,10 +27,34 @@ export async function renderDoc(
   source: string,
   components: MDXRemoteProps["components"] = {},
 ) {
+  const terms = new Map(
+    (await listWikiDocs())
+      .filter(({ category }) => category === "terms")
+      .map((doc) => [doc.slug, doc]),
+  );
+  /** 본문의 용어. 없는 용어는 openings:check와 wiki:check가 잡아냄 */
+  const Term = ({
+    id,
+    children,
+  }: {
+    id: string;
+    children: React.ReactNode;
+  }) => {
+    const term = terms.get(id);
+    return term ? (
+      <TermLink href={wikiHref(term)} summary={term.summary}>
+        {children}
+      </TermLink>
+    ) : (
+      children
+    );
+  };
+
   const { content } = await compileMDX({
     source,
     components: {
       ChessDiagram,
+      Term,
       code: InlineCode,
       // 모바일에서 넓은 표는 가로로 스크롤
       table: (props: React.ComponentProps<"table">) => (

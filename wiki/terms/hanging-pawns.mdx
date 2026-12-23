@@ -1,0 +1,30 @@
+---
+title: 행잉 폰
+name: "Hanging pawns"
+group: 폰 구조
+summary: 옆 파일에 나란히 선 폰 두 개로, 그 바깥 양쪽 파일에는 자기 편 폰이 없는 모양입니다.
+order: 6
+aliases: ["매달린 폰", "행잉폰"]
+board: '[SetUp "1"][FEN "4k3/pp3ppp/4p3/8/2PP4/8/P4PPP/4K3 w - - 0 1"] { [%csl Gc4,Gd4] }'
+related: ["terms/isolated-pawn", "terms/center", "terms/pawn-break"]
+openings: ["queens-indian-defense", "queens-gambit-declined"]
+sources:
+  - title: "Wikipedia, Pawn structure"
+    url: https://en.wikipedia.org/wiki/Pawn_structure
+  - title: "Wikipedia, Glossary of chess (hanging pawns)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+거의 언제나 c파일과 d파일의 폰을 가리킵니다. 퀸스 갬빗 거절, 님조 인디언, 퀸스 인디언 디펜스에서 나옵니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/pp3ppp/4p3/8/2PP4/8/P4PPP/4K3 w - - 0 1"] { [%csl Gc4,Gd4] }'>
+  c4와 d4의 행잉 폰 보기
+</BoardLine>
+
+## 강점
+
+넷째 랭크에 나란히 있으면 b5, c5, d5, e5를 함께 지킵니다. 넓은 <Term id="center">중앙</Term>을 바탕으로 킹사이드를 공격하거나, 알맞은 때에 폰을 밀어 선을 열 수 있습니다.
+
+## 약점
+
+다른 폰이 지켜 주지 않으므로 기물이 지켜야 합니다. 상대는 한 폰을 앞으로 나가게 만들려고 합니다. 한 폰이 나가면 뒤에 남은 폰이 약해지고, 앞의 칸을 기물로 막기 쉬워집니다. 하나가 교환되면 남은 폰은 <Term id="isolated-pawn">고립 폰</Term>이 됩니다.

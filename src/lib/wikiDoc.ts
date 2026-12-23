@@ -26,6 +26,9 @@ export const WIKI_CATEGORIES: {
   },
 ];
 
+/** 용어의 갈래 (화면에 보여 주는 순서) */
+export const TERM_GROUPS = ["전술", "전략", "폰 구조", "엔드게임", "대회"];
+
 export interface WikiSource {
   title: string;
   url: string;
@@ -41,6 +44,8 @@ export interface WikiDoc {
   summary: string;
   /** 목록 순서 (없으면 뒤에서 가나다순) */
   order: number | null;
+  /** 용어의 갈래 (다른 분류는 없음) */
+  group: string | null;
   /** 검색에 쓰는 다른 이름 */
   aliases: string[];
   /** 처음 보여 줄 PGN (없으면 보드 없는 문서) */
@@ -80,6 +85,7 @@ export function parseWikiDoc(
       name: data.name ?? "",
       summary: data.summary ?? "",
       order: data.order ?? null,
+      group: data.group ?? null,
       aliases: data.aliases ?? [],
       board: data.board ?? null,
       related: data.related ?? [],
@@ -100,4 +106,16 @@ export function sortWikiDocs(docs: WikiDoc[]): WikiDoc[] {
         (b.order ?? Number.MAX_SAFE_INTEGER) ||
       a.title.localeCompare(b.title, "ko"),
   );
+}
+
+/** 갈래별로 묶습니다. 갈래가 없는 문서는 제목 없는 묶음으로 맨 앞에 둠 */
+export function groupWikiDocs(
+  docs: WikiDoc[],
+): { label: string | null; docs: WikiDoc[] }[] {
+  return [null, ...TERM_GROUPS]
+    .map((label) => ({
+      label,
+      docs: docs.filter((doc) => doc.group === label),
+    }))
+    .filter(({ docs }) => docs.length > 0);
 }

@@ -1,0 +1,45 @@
+---
+title: 삼각법
+name: "Triangulation"
+group: 엔드게임
+summary: 킹이 세 칸을 돌아 같은 자리로 돌아오면서 상대에게 둘 차례를 넘기는 방법입니다.
+order: 5
+aliases: ["삼각형 만들기", "트라이앵귤레이션"]
+board: '[SetUp "1"][FEN "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1"] { [%cal Gd5d4,Gd4c4,Gc4d5] } 1. Kd4 Kd8 2. Kc4 Kc8 3. Kd5'
+related: ["terms/zugzwang", "terms/opposition", "terms/tempo"]
+sources:
+  - title: "Wikipedia, Triangulation (chess)"
+    url: https://en.wikipedia.org/wiki/Triangulation_(chess)
+  - title: "Wikipedia, Glossary of chess (triangulation)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+배치는 그대로인데 상대가 둘 차례였다면 이기는 때가 있습니다. 자기 킹은 세 수에 돌아오고 상대 킹은 그럴 칸이 없으면, 한 수를 버려 상대를 <Term id="zugzwang">추크츠방</Term>에 빠뜨릴 수 있습니다.
+
+## d5, d4, c4를 도는 예
+
+백이 바로 c5로 가면 흑이 c7에서 막습니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1"] 1. Kc5 Kc7'>
+  c5로 바로 갈 때 보기
+</BoardLine>
+
+그래서 백 킹은 d4와 c4를 거쳐 d5로 돌아옵니다. 그동안 흑 킹이 c7로 나오면 백이 c5를 먼저 차지하므로, 흑은 c8과 d8을 오가며 기다립니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1"] 1. Kd4 Kd8 2. Kc4 Kc8 3. Kd5'>
+  차례 넘기기
+</BoardLine>
+
+이제 같은 배치에서 흑이 둘 차례입니다. 흑이 c7로 가면 백이 c5로 들어가고, d8로 가면 d6으로 들어갑니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1"] 1... Kc7 2. Kc5 Kd8 3. Kb6'>
+  흑이 c7로 갈 때 보기
+</BoardLine>
+
+<BoardLine pgn='[SetUp "1"][FEN "2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1"] 1... Kd8 2. Kd6 Kc8 3. c7'>
+  흑이 d8로 갈 때 보기
+</BoardLine>
+
+## 조건
+
+상대 킹이 쓸 수 있는 칸이 자기 킹보다 적어야 합니다. 상대도 세 칸을 돌 수 있으면 차례가 바뀌지 않습니다. 퀸처럼 다른 기물로 한 수를 버리는 방법도 있습니다.

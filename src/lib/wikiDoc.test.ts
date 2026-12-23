@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   isWikiCategory,
   parseWikiDoc,
+  groupWikiDocs,
   sortWikiDocs,
   wikiHref,
 } from "./wikiDoc";
@@ -53,6 +54,26 @@ describe("백과 문서", () => {
       "라",
     ]);
     expect(docs[0].title).toBe("라");
+  });
+  test("갈래별로 묶고 빈 갈래는 빼기", () => {
+    const docs = [
+      make("비숍 쌍", "group: 전략"),
+      make("포크", "group: 전술"),
+      make("핀", "group: 전술"),
+    ];
+    expect(
+      groupWikiDocs(docs).map(({ label, docs }) => [
+        label,
+        docs.map((doc) => doc.title),
+      ]),
+    ).toEqual([
+      ["전술", ["포크", "핀"]],
+      ["전략", ["비숍 쌍"]],
+    ]);
+  });
+  test("갈래가 없는 분류는 제목 없는 한 묶음", () => {
+    const docs = [make("캐슬링")];
+    expect(groupWikiDocs(docs)).toEqual([{ label: null, docs }]);
   });
   test("주소", () => {
     expect(wikiHref({ category: "rules", slug: "castling" })).toBe(

@@ -8,7 +8,7 @@ import { WIKI_CATEGORIES, wikiHref } from "@/lib/wikiDoc";
 
 export const metadata: Metadata = {
   title: "백과",
-  description: "체스 규칙과 오프닝을 한국어로 찾아보는 체스 백과",
+  description: "체스 규칙과 용어, 오프닝을 한국어로 찾아보는 체스 백과",
 };
 
 /** 처음 읽을 문서 (아직 없는 문서는 건너뜀) */

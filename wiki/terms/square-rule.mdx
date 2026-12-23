@@ -1,0 +1,37 @@
+---
+title: 정사각형 법칙
+name: "Rule of the square"
+group: 엔드게임
+summary: 폰이 혼자 달릴 때 상대 킹이 따라잡을 수 있는지를 정사각형을 그려 바로 판단하는 방법입니다.
+order: 4
+aliases: ["정사각형 규칙", "스퀘어 룰", "폰의 정사각형"]
+board: '[SetUp "1"][FEN "8/8/8/8/P4k2/8/8/7K w - - 0 1"] { [%csl Ga4,Ga8,Ge8,Ge4][%cal Ga4e8] } 1. a5'
+related: ["terms/passed-pawn", "terms/key-squares", "rules/promotion"]
+sources:
+  - title: "Wikipedia, King and pawn versus king endgame"
+    url: https://en.wikipedia.org/wiki/King_and_pawn_versus_king_endgame
+---
+
+폰이 있는 칸에서 승격할 칸까지를 한 변으로 하는 정사각형을 그립니다. 상대 킹이 그 안에 있거나 자기 차례에 들어갈 수 있으면 폰을 잡고, 그렇지 않으면 폰이 승격합니다. 폰에서 마지막 랭크까지 대각선을 그으면 쉽게 찾을 수 있습니다.
+
+## a4 폰의 정사각형
+
+a4, a8, e8, e4가 꼭짓점입니다. 흑 킹은 바로 바깥인 f4에 있습니다.
+
+흑이 둘 차례이면 e5로 들어가 폰을 잡습니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "8/8/8/8/P4k2/8/8/7K b - - 0 1"] { [%csl Ga4,Ga8,Ge8,Ge4][%cal Ga4e8] } 1... Ke5 2. a5 Kd6 3. a6 Kc7 4. a7 Kb7'>
+  흑 차례: 따라잡는 예
+</BoardLine>
+
+백이 둘 차례이면 폰이 a5로 가면서 정사각형이 작아집니다. 흑 킹은 들어가지 못합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "8/8/8/8/P4k2/8/8/7K w - - 0 1"] { [%csl Ga4,Ga8,Ge8,Ge4][%cal Ga4e8] } 1. a5 Ke5 2. a6 Kd6 3. a7 Kc7 4. a8=Q'>
+  백 차례: 승격하는 예
+</BoardLine>
+
+## 맞지 않는 경우
+
+- 폰이 처음 자리에 있으면 두 칸 갈 수 있으므로 한 칸 앞에 있다고 보고 그립니다.
+- 백 킹이 폰을 돕거나 상대 킹의 길을 막으면 이 법칙만으로 판단할 수 없습니다.
+- 상대 킹의 길에 다른 기물이나 폰이 있어도 마찬가지입니다.

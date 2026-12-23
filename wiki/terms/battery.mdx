@@ -1,0 +1,31 @@
+---
+title: 배터리
+name: "Battery"
+group: 전술
+summary: 같은 파일이나 랭크, 대각선에 두 기물 이상을 나란히 세워 힘을 모은 배치입니다.
+order: 8
+aliases: ["포대"]
+board: '[SetUp "1"][FEN "3r2k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1"] { [%cal Ge1e8] } 1. Qe8+ Rxe8 2. Rxe8#'
+related: ["terms/open-file", "terms/back-rank-mate", "terms/discovered-attack"]
+sources:
+  - title: "Wikipedia, Battery (chess)"
+    url: https://en.wikipedia.org/wiki/Battery_(chess)
+  - title: "Wikipedia, Glossary of chess (battery)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+룩 둘이나 퀸과 룩은 파일과 랭크에, 퀸과 비숍은 대각선에 세웁니다. 앞의 기물이 잡혀도 뒤의 기물이 같은 선에서 이어받습니다.
+
+## 파일에 세운 퀸과 룩
+
+백 퀸이 먼저 e8에 들어가 룩과 바꾸고, 뒤에 있던 룩이 되잡으며 체크메이트합니다. 흑은 e8을 한 번 지켰지만 백은 두 번 공격했습니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "3r2k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1"] 1. Qe8+ Rxe8 2. Rxe8#'>
+  e파일 배터리로 메이트하기
+</BoardLine>
+
+## 앞에 무엇을 세울까
+
+교환을 이어 갈 때는 값이 작은 기물을 앞에 세우는 편이 손해가 적습니다. 반대로 h7처럼 킹 바로 앞 칸을 노릴 때는 퀸이 앞에 있어야 비숍의 도움을 받아 체크메이트할 수 있습니다.
+
+책에 따라서는 앞의 기물이 비켜서면 <Term id="discovered-attack">디스커버드 체크</Term>가 되는 배치만 배터리라고 부르기도 합니다.

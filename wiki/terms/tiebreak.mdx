@@ -1,0 +1,41 @@
+---
+title: 타이브레이크
+name: "Tiebreak"
+group: 대회
+summary: 대회 점수가 같은 선수들의 순위를 가리는 방법입니다. 어떤 방법을 쓸지는 대회마다 정합니다.
+order: 5
+aliases:
+  [
+    "타이 브레이크",
+    "동점 규정",
+    "부흐홀츠",
+    "Buchholz",
+    "존네보른-베르거",
+    "아마겟돈",
+    "Armageddon",
+  ]
+related: ["terms/swiss-system", "terms/round-robin", "rules/chess-clock"]
+sources:
+  - title: "Wikipedia, Tie-breaking in Swiss-system tournaments"
+    url: https://en.wikipedia.org/wiki/Tie-breaking_in_Swiss-system_tournaments
+  - title: "Wikipedia, Buchholz system"
+    url: https://en.wikipedia.org/wiki/Buchholz_system
+  - title: "Wikipedia, Sonneborn–Berger score"
+    url: https://en.wikipedia.org/wiki/Sonneborn%E2%80%93Berger_score
+  - title: "Wikipedia, Glossary of chess (Armageddon game)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+이미 둔 대국의 결과로 계산하는 방법과, 다시 두어 정하는 방법이 있습니다.
+
+## 계산으로 가리기
+
+- **부흐홀츠(Buchholz)**: 상대했던 선수들의 점수를 모두 더합니다. 강한 상대를 만난 선수가 유리합니다. <Term id="swiss-system">스위스 시스템</Term>에서 많이 씁니다. 가장 낮은 상대의 점수를 빼면 부흐홀츠 컷 1입니다.
+- **존네보른-베르거(Sonneborn-Berger)**: 이긴 상대의 점수는 전부, 비긴 상대의 점수는 절반만 더합니다. <Term id="round-robin">라운드 로빈</Term>에서 많이 씁니다.
+- **그 밖의 기준**: 동점자끼리의 결과, 이긴 판의 수, 흑으로 이긴 판의 수 등이 있습니다.
+
+예를 들어 4점, 3점, 2점인 상대에게 각각 이기고, 비기고, 졌다고 합시다. 부흐홀츠는 4 + 3 + 2 = 9점이고, 존네보른-베르거는 4 + 1.5 = 5.5점입니다.
+
+## 다시 두어 가리기
+
+래피드나 블리츠처럼 짧은 대국을 추가로 둡니다. 그래도 승부가 나지 않으면 아마겟돈 한 판으로 끝내기도 합니다. 아마겟돈에서는 비기면 흑이 이긴 것으로 하고, 그 대신 백에게 시간을 더 줍니다.

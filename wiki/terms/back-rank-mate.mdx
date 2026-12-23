@@ -1,0 +1,31 @@
+---
+title: 백랭크 메이트
+name: "Back-rank mate"
+group: 전술
+summary: 자기 폰에 막혀 앞으로 나오지 못하는 킹을 룩이나 퀸이 맨 뒷줄에서 체크메이트하는 형태입니다.
+order: 11
+aliases: ["뒷줄 메이트", "루프트", "Luft", "Corridor mate"]
+board: '[SetUp "1"][FEN "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1"] { [%csl Rf7,Rg7,Rh7][%cal Ge1e8] } 1. Re8#'
+related: ["terms/overloading", "terms/deflection", "rules/check-and-checkmate"]
+sources:
+  - title: "Wikipedia, Back-rank checkmate"
+    url: https://en.wikipedia.org/wiki/Back-rank_checkmate
+  - title: "Wikipedia, Glossary of chess (back-rank mate, luft)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+[캐슬링](/wiki/rules/castling)한 킹 앞의 폰 셋은 정면 공격을 막아 주지만, 뒷줄에서 체크가 들어오면 도망갈 길을 막습니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1"] 1. Re8#'>
+  백랭크 메이트 보기
+</BoardLine>
+
+## 막는 방법
+
+킹 앞의 폰을 한 칸 올려 도망갈 칸을 미리 만듭니다. 이 칸을 독일어로 '공기'라는 뜻의 루프트(luft)라고 합니다. h폰을 올려 두면 같은 체크에 킹이 h7로 피합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "6k1/5ppp/8/8/8/8/5PPP/4R1K1 b - - 0 1"] 1... h6 2. Re8+ Kh7'>
+  루프트가 있을 때 비교하기
+</BoardLine>
+
+룩이나 퀸을 뒷줄에 남겨 두어도 막을 수 있습니다. 이때는 그 기물이 뒷줄에 묶이므로 <Term id="overloading">과부하</Term>나 <Term id="deflection">디플렉션</Term>의 표적이 될 수 있습니다.

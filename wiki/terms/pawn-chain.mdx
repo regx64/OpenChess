@@ -1,0 +1,35 @@
+---
+title: 폰 사슬
+name: "Pawn chain"
+group: 폰 구조
+summary: 대각선으로 이어져 뒤의 폰이 앞의 폰을 지켜 주는 폰들의 줄입니다.
+order: 7
+aliases: ["폰 체인", "사슬 폰"]
+board: "1. e4 e6 2. d4 d5 3. e5 c5 4. c3"
+related: ["terms/pawn-break", "terms/backward-pawn", "terms/bad-bishop"]
+openings: ["french-defense", "kings-indian-defense"]
+sources:
+  - title: "Wikipedia, Pawn structure"
+    url: https://en.wikipedia.org/wiki/Pawn_structure
+  - title: "Wikipedia, French Defence"
+    url: https://en.wikipedia.org/wiki/French_Defence
+  - title: "Wikipedia, Glossary of chess (pawn chain)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+맨 앞의 폰을 머리(head), 맨 뒤의 폰을 밑동(base)이라고 합니다. 밑동은 다른 폰이 지켜 주지 않아서 사슬에서 가장 약합니다.
+
+## 프렌치 디펜스의 사슬
+
+백 폰은 d4와 e5에, 흑 폰은 e6과 d5에 이어져 서로를 막고 있습니다. 흑은 `3...c5`로 백 사슬의 밑동인 d4를 공격합니다. 백은 `4. c3`으로 사슬을 한 칸 더 늘여 d4를 지킵니다.
+
+<BoardLine pgn="1. e4 e6 2. d4 d5 3. e5 c5 4. c3">
+  폰 사슬과 밑동 공격 보기
+</BoardLine>
+
+## 어디를 공격할까
+
+- **밑동**: 무너지면 앞의 폰들도 받침을 잃습니다.
+- **머리**: 흑이 `...f6`으로 e5를 치는 방법입니다. 흑의 e6 폰이 <Term id="backward-pawn">뒤처진 폰</Term>으로 남을 수 있지만 기물이 나갈 길이 열립니다.
+
+폰 사슬은 중앙을 닫으므로 싸움이 옆쪽으로 옮겨 갑니다. 폰이 가리키는 쪽에 <Term id="space">공간</Term>이 넓어 그쪽에서 공격하기 좋습니다. e5에 폰이 있는 백은 흔히 킹사이드에서 기회를 찾습니다.

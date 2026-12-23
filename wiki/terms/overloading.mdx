@@ -1,0 +1,30 @@
+---
+title: 과부하
+name: "Overloading"
+group: 전술
+summary: 한 기물이 지켜야 할 것이 둘 이상이라, 하나를 지키면 다른 하나를 놓치게 되는 상황입니다.
+order: 7
+aliases: ["과부하 걸린 기물", "오버로딩", "Overworked piece"]
+board: '[SetUp "1"][FEN "3q2k1/5ppp/8/3n4/8/3Q4/5PPP/4R1K1 w - - 0 1"] { [%csl Gd8][%cal Bd8d5,Bd8e8] } 1. Qxd5 Qxd5 2. Re8#'
+related:
+  ["terms/deflection", "terms/removing-the-defender", "terms/back-rank-mate"]
+sources:
+  - title: "Wikipedia, Overloading (chess)"
+    url: https://en.wikipedia.org/wiki/Overloading_(chess)
+  - title: "Wikipedia, Glossary of chess (overloaded)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+수비하는 기물에 할 일을 하나 더 얹거나, 이미 맡은 일 가운데 하나를 강제로 시켜서 나머지를 무너뜨립니다.
+
+## 퀸에게 일이 두 개인 예
+
+흑 퀸은 d5 나이트와 자기 뒷줄의 e8을 함께 지키고 있습니다. 백 퀸이 나이트를 잡았을 때 흑이 되잡으면 e8을 지킬 기물이 없어 <Term id="back-rank-mate">백랭크 메이트</Term>가 됩니다. 되잡지 않으면 나이트만 잃습니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "3q2k1/5ppp/8/3n4/8/3Q4/5PPP/4R1K1 w - - 0 1"] 1. Qxd5 Qxd5 2. Re8#'>
+  과부하가 걸린 퀸 공략하기
+</BoardLine>
+
+## 찾는 방법
+
+상대 기물마다 무엇을 지키는지 세어 봅니다. 두 가지 이상을 혼자 지키는 기물이 있으면 그중 하나를 잡거나 공격할 수 있는지 살핍니다. 자기 진영에서는 중요한 일을 한 기물에 몰아 두지 않는 편이 안전합니다.

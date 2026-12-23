@@ -1,0 +1,43 @@
+---
+title: 핀
+name: "Pin"
+group: 전술
+summary: 뒤에 더 중요한 기물이 있어서, 앞의 기물이 공격받아도 움직이지 못하거나 움직이기 어려운 상태입니다.
+order: 2
+aliases: ["고정", "절대 핀", "상대 핀"]
+board: '[SetUp "1"][FEN "4k3/p1p2ppp/2n5/8/3P4/8/PPP2PPP/4KB2 w - - 0 1"] { [%cal Gf1b5,Rb5e8] } 1. Bb5 Kd7 2. d5'
+related: ["terms/skewer", "terms/overloading", "rules/check-and-checkmate"]
+openings: ["philidor-defense", "nimzo-indian-defense"]
+sources:
+  - title: "Wikipedia, Pin (chess)"
+    url: https://en.wikipedia.org/wiki/Pin_(chess)
+  - title: "Wikipedia, Glossary of chess (pin, absolute pin, relative pin)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+핀은 직선이나 대각선을 따라 멀리 움직이는 퀸, 룩, 비숍으로만 걸 수 있습니다. 킹을 뺀 모든 기물이 핀에 걸릴 수 있습니다.
+
+## 절대 핀
+
+뒤에 있는 기물이 킹이면 절대 핀(absolute pin)이라고 합니다. 움직이면 킹이 체크에 드러나므로 그 선을 벗어나는 수는 규칙에 어긋납니다.
+
+아래에서 백은 비숍으로 c6 나이트를 핀에 건 다음 폰으로 다시 공격합니다. 흑 킹이 나이트를 지켜도 나이트가 도망갈 수 없어 결국 잡힙니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/p1p2ppp/2n5/8/3P4/8/PPP2PPP/4KB2 w - - 0 1"] 1. Bb5 Kd7 2. d5'>
+  핀에 걸린 나이트 공격하기
+</BoardLine>
+
+## 상대 핀
+
+뒤에 있는 기물이 킹이 아니면 상대 핀(relative pin)입니다. 움직여도 규칙에는 맞지만 뒤의 기물을 잃을 수 있습니다. `1. e4 e5 2. Nf3 d6 3. Bc4 Bg4`에서 f3 나이트는 d1 퀸 때문에 상대 핀에 걸려 있습니다.
+
+상대 핀은 풀고 나올 수 있다는 점을 잊으면 위험합니다. 이 수순에서 흑이 방심하면 백은 퀸을 내주고 체크메이트합니다.
+
+<BoardLine pgn="1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5#">
+  레갈의 메이트 보기
+</BoardLine>
+
+## 활용
+
+- 핀에 걸린 기물을 폰처럼 값이 작은 기물로 다시 공격합니다.
+- 핀에 걸린 기물은 다른 기물을 제대로 지키지 못합니다. 다만 절대 핀에 걸린 기물도 체크는 줄 수 있습니다.

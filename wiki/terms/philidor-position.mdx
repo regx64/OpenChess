@@ -1,0 +1,36 @@
+---
+title: 필리도르 포지션
+name: "Philidor position"
+group: 엔드게임
+summary: 룩과 폰에 맞서 룩 하나로 비기는 기본 배치입니다. 룩으로 셋째 랭크를 지키는 것이 핵심입니다.
+order: 7
+aliases: ["필리도어 포지션", "셋째 랭크 수비", "Third-rank defense"]
+board: '[SetUp "1"][FEN "4k3/7R/1r6/3KP3/8/8/8/8 b - - 0 1"] { [%cal Gb6h6] } 1... Rg6 2. e6 Rg1 3. Kd6 Rd1+'
+related: ["terms/lucena-position", "terms/perpetual-check"]
+sources:
+  - title: "Wikipedia, Philidor position"
+    url: https://en.wikipedia.org/wiki/Philidor_position
+  - title: "Wikipedia, Glossary of chess (Philidor position)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+프랑수아앙드레 다니캉 필리도르(François-André Danican Philidor)가 1777년에 분석했습니다. 조건은 다음과 같습니다.
+
+- 수비하는 킹이 폰의 승격할 칸이나 그 옆에 있습니다.
+- 상대의 폰과 킹이 수비하는 쪽의 셋째 랭크(흑이라면 6번째 랭크)에 아직 들어오지 못했습니다.
+- 수비하는 룩이 그 랭크를 지키고 있습니다.
+
+## 두 단계로 비기기
+
+1. 흑 룩은 6번째 랭크에서 좌우로만 움직이며 백 킹을 막습니다.
+2. 백이 폰을 e6으로 밀면 백 킹은 그 앞에 숨을 곳이 없어집니다. 이때 흑 룩을 맨 아래로 내려 뒤에서 계속 체크합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "4k3/7R/1r6/3KP3/8/8/8/8 b - - 0 1"] 1... Rg6 2. e6 Rg1 3. Kd6 Rd1+ 4. Ke5 Re1+'>
+  셋째 랭크 수비 보기
+</BoardLine>
+
+## 자주 하는 실수
+
+폰이 나아가기 전에 룩이 6번째 랭크를 떠나면 백 킹이 들어옵니다. 반대로 폰이 e6에 온 뒤에도 룩이 옆에 남아 있으면 뒤에서 체크할 기회를 놓칩니다.
+
+이기는 쪽의 기본 배치는 <Term id="lucena-position">루세나 포지션</Term>입니다.

@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { checkWikiDoc } from "./wikiCheck";
+import { checkTerms, checkWikiDoc } from "./wikiCheck";
 import type { WikiDoc } from "./wikiDoc";
 
 const CASTLE = '[SetUp "1"][FEN "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"] 1. O-O';
 const source = { title: "FIDE", url: "https://handbook.fide.com/" };
 const context = {
-  docs: new Set(["rules/castling"]),
+  docs: new Set(["rules/castling", "terms/fork"]),
   openings: new Set(["ruy-lopez"]),
   games: new Set(["opera-game"]),
 };
@@ -20,6 +20,7 @@ const check = (overrides: Partial<WikiDoc> = {}, content = "본문") =>
       summary: "요약",
       order: 1,
       aliases: [],
+      group: null,
       board: CASTLE,
       related: ["rules/castling"],
       openings: ["ruy-lopez"],
@@ -58,8 +59,13 @@ describe("백과 문서 검사", () => {
       "출처",
     ));
   test("용어 요약 길이", () => {
-    expect(check({ category: "terms", summary: "가".repeat(80) })).toEqual([]);
-    expectOne(check({ category: "terms", summary: "가".repeat(81) }), "80자");
+    const term = { category: "terms", group: "전술" } as const;
+    expect(check({ ...term, summary: "가".repeat(80) })).toEqual([]);
+    expectOne(check({ ...term, summary: "가".repeat(81) }), "80자");
+  });
+  test("용어의 갈래", () => {
+    expectOne(check({ category: "terms" }), "group");
+    expectOne(check({ category: "terms", group: "기타" }), "group");
   });
   test("선수의 생몰 연도", () =>
     expectOne(
@@ -115,5 +121,31 @@ describe("백과 문서 검사", () => {
   test("없는 관련 문서", () =>
     expectOne(check({ related: ["rules/none"] }), "rules/none"));
   test("없는 오프닝", () => expectOne(check({ openings: ["none"] }), "none"));
+  test("본문의 용어", () => {
+    expect(check({}, '<Term id="fork">포크</Term>')).toEqual([]);
+    expectOne(check({}, '<Term id="none">없음</Term>'), "terms/none");
+  });
   test("없는 명국", () => expectOne(check({ games: ["none"] }), "none"));
+});
+
+describe("Term 검사", () => {
+  const terms = (content: string) => checkTerms(content, context.docs);
+  test("있는 용어", () =>
+    expect(terms('<Term id="fork">포크</Term>를 겁니다.')).toEqual([]));
+  test("없는 용어", () =>
+    expectOne(terms('<Term id="none">없음</Term>'), "terms/none"));
+  test("형식이 다른 Term", () => {
+    for (const text of [
+      "<Term>포크</Term>",
+      "<Term id='fork'>포크</Term>",
+      '<Term id="fork" />',
+      '<Term id="fork"></Term>',
+    ]) {
+      expectOne(terms(text), "Term은");
+    }
+  });
+  test("제목과 링크 안의 Term", () => {
+    expectOne(terms('## <Term id="fork">포크</Term>'), "제목");
+    expectOne(terms('[<Term id="fork">포크</Term> 연습](/train)'), "링크");
+  });
 });

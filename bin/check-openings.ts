@@ -2,6 +2,7 @@
  * openings/*.mdx 문서를 검사합니다.
  * - frontmatter 필수 항목 확인
  * - 대표 수순(pgn)이 오프닝 데이터셋에서 frontmatter의 name(또는 그 하위 변형)으로 판별되는지 확인
+ * - 본문의 <Term>이 백과의 용어 문서를 가리키는지 확인
  * - 본문 `1. ...` 형태의 모든 수순이 합법적인 수인지 확인
  *
  * 사용법: bun run openings:check
@@ -10,6 +11,7 @@ import { Chess } from "chess.js";
 import { readdir, readFile } from "fs/promises";
 import matter from "gray-matter";
 import data from "../src/data/opening-tree.json";
+import { checkTerms } from "../src/lib/wikiCheck";
 import { OpeningBook, type OpeningTreeData } from "../src/lib/openingBook";
 
 const book = new OpeningBook(data as unknown as OpeningTreeData);
@@ -33,6 +35,11 @@ function playLine(pgn: string): { lastKnown?: string[] } {
 async function check() {
   const files = (await readdir("openings")).filter((f) => f.endsWith(".mdx"));
   const errors: string[] = [];
+  const terms = new Set(
+    (await readdir("wiki/terms")).map(
+      (file) => `terms/${file.replace(/\.mdx$/, "")}`,
+    ),
+  );
 
   for (const file of files) {
     const { data, content } = matter(
@@ -60,6 +67,10 @@ async function check() {
       }
     } catch (error) {
       errors.push(`${file}: 대표 수순 오류 – ${(error as Error).message}`);
+    }
+
+    for (const error of checkTerms(content, terms)) {
+      errors.push(`${file}: ${error}`);
     }
 
     for (const [, line] of content.matchAll(/`(1\. [^`]+)`/g)) {

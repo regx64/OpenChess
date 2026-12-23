@@ -1,0 +1,36 @@
+---
+title: 스큐어
+name: "Skewer"
+group: 전술
+summary: 한 줄에 선 두 기물 가운데 앞의 더 중요한 기물을 공격해, 비켜서면 뒤의 기물을 잡는 전술입니다.
+order: 3
+aliases: ["엑스레이 공격", "X-ray attack"]
+board: '[SetUp "1"][FEN "3q4/8/8/3k4/8/8/6K1/R7 w - - 0 1"] { [%cal Ga1d1,Rd1d8] } 1. Rd1+ Ke5 2. Rxd8'
+related: ["terms/pin", "terms/fork"]
+sources:
+  - title: "Wikipedia, Skewer (chess)"
+    url: https://en.wikipedia.org/wiki/Skewer_(chess)
+  - title: "Wikipedia, Glossary of chess (skewer)"
+    url: https://en.wikipedia.org/wiki/Glossary_of_chess
+---
+
+<Term id="pin">핀</Term>과 순서가 반대입니다. 핀은 앞의 기물보다 뒤의 기물이
+중요하고, 스큐어는 앞의 기물이 더 중요합니다. 앞의 기물이 피할 수밖에 없으므로
+스큐어에 걸리면 기물 손해로 이어지는 일이 많습니다. 퀸, 룩, 비숍으로만 할 수
+있습니다.
+
+## 킹과 퀸을 꿰는 예
+
+룩이 체크하면 킹은 d파일에서 비켜야 하고, 그 뒤에 있던 퀸이 잡힙니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "3q4/8/8/3k4/8/8/6K1/R7 w - - 0 1"] 1. Rd1+ Ke5 2. Rxd8'>
+  스큐어 보기
+</BoardLine>
+
+## 룩 엔드게임의 함정
+
+백 폰이 a7까지 왔지만 a8의 룩이 길을 막고 있습니다. 흑 킹이 f7에 있으면 백은 룩을 h8로 옮깁니다. 흑이 a7 폰을 잡는 순간 h7 체크로 킹과 룩을 꿰게 됩니다. 흑이 폰을 잡지 않으면 폰이 승격합니다.
+
+<BoardLine pgn='[SetUp "1"][FEN "R7/P4k2/8/8/8/8/r7/6K1 w - - 0 1"] 1. Rh8 Rxa7 2. Rh7+ Ke6 3. Rxa7'>
+  h8로 비켜 스큐어를 노리기
+</BoardLine>
