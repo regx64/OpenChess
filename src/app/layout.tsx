@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    url: "https://openchess.vercel.app",
+    url: "https://open-chess-7hbw.vercel.app",
     title: "OpenChess",
     description:
       "3,177개 체스 오프닝을 찾고, 익히고, 내 것으로 만드는 오프닝 학습 앱",

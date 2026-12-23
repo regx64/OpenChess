@@ -4,7 +4,7 @@ import { listOpeningDocs } from "@/lib/openings";
 import { ECO_VOLUME_KEYS } from "@/lib/eco";
 import { normalizeFileName } from "@/lib/utils";
 
-const SITE = "https://openchess.vercel.app";
+const SITE = "https://open-chess-7hbw.vercel.app";
 
 /** 모든 오프닝 페이지(해설 문서 + 데이터셋의 모든 이름)를 검색 엔진에 알림 */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
