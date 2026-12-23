@@ -481,6 +481,10 @@ function writeMoves(
   }
 }
 
+/** PGN 맨 앞의 태그([FEN "..."] 등)를 뺀 수순. 수가 없으면 빈 문자열 */
+export const movetext = (pgn: string): string =>
+  pgn.replace(/^(\s*\[\w+\s+"[^"]*"\])+/, "").trim();
+
 const TOKEN_RE =
   /\[[^\]]*\]|\{[^}]*\}|;[^\n]*|\$\d+|\(|\)|\d+\.(?:\.\.)?|1-0|0-1|1\/2-1\/2|\*|[^\s(){};$]+/g;
 
