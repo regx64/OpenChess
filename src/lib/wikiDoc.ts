@@ -70,6 +70,26 @@ export function isWikiCategory(value: string): value is WikiCategory {
 export const wikiHref = (doc: Pick<WikiDoc, "category" | "slug">): string =>
   `/wiki/${doc.category}/${doc.slug}`;
 
+/** 검색창(브라우저)으로 넘기는 문서 요약 */
+export interface WikiRef {
+  href: string;
+  /** 분류 이름 (예: "규칙") */
+  label: string;
+  title: string;
+  name: string;
+  summary: string;
+  aliases: string[];
+}
+
+export const toWikiRef = (doc: WikiDoc): WikiRef => ({
+  href: wikiHref(doc),
+  label: WIKI_CATEGORIES.find(({ id }) => id === doc.category)!.label,
+  title: doc.title,
+  name: doc.name,
+  summary: doc.summary,
+  aliases: doc.aliases,
+});
+
 /** MDX 원문을 메타데이터와 본문으로 나눕니다. 빠진 필수 항목은 wiki:check가 잡아냄 */
 export function parseWikiDoc(
   category: WikiCategory,

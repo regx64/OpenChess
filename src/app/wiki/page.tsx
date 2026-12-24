@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HubSearch from "@/components/openings/HubSearch";
+import WikiSearch from "@/components/wiki/WikiSearch";
 import { listOpeningDocs } from "@/lib/openings";
 import { serverBook } from "@/lib/serverBook";
 import { listWikiDocs } from "@/lib/wiki";
-import { WIKI_CATEGORIES, wikiHref } from "@/lib/wikiDoc";
+import { toWikiRef, WIKI_CATEGORIES, wikiHref } from "@/lib/wikiDoc";
 
 export const metadata: Metadata = {
   title: "백과",
@@ -54,7 +54,7 @@ export default async function WikiPage() {
       </p>
 
       <div className="mt-6">
-        <HubSearch docs={openingDocs} />
+        <WikiSearch docs={docs.map(toWikiRef)} openingDocs={openingDocs} />
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">

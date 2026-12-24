@@ -1,9 +1,14 @@
 import type { CatalogEntry, OpeningBook } from "@/lib/openingBook";
+import type { DocRef } from "@/lib/docsIndex";
 import { normalizeFileName } from "@/lib/utils";
 
 /** 오프닝 이름 → 페이지 주소 */
 export const openingHref = (name: string) =>
   `/openings/${normalizeFileName(name)}`;
+
+/** 검색 결과 → 해설 문서(있으면) 또는 오프닝 페이지 주소 */
+export const searchResultHref = (result: { name: string; doc?: DocRef }) =>
+  result.doc ? `/openings/${result.doc.slug}` : openingHref(result.name);
 
 /** 오프닝 수순 → 분석 보드 주소 */
 export const boardHref = (pgn: string) => `/?pgn=${encodeURIComponent(pgn)}`;
