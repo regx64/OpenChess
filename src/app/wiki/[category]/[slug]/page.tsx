@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MODEL_GAMES } from "@/data/games";
 import { BoardLine, DocBoardLayout } from "@/components/openings/DocBoard";
+import DocLinks from "@/components/wiki/DocLinks";
 import { DOC_PROSE_CLASS, renderDoc } from "@/lib/mdx";
 import { listOpeningDocs } from "@/lib/openings";
 import { getWikiSource, listWikiDocs } from "@/lib/wiki";
@@ -70,7 +71,7 @@ export default async function WikiDocPage({ params }: Props) {
           : [];
       }),
     },
-  ].filter(({ items }) => items.length > 0);
+  ];
 
   return (
     <DocBoardLayout mainPgn={doc.board ?? undefined} title={doc.title}>
@@ -92,27 +93,26 @@ export default async function WikiDocPage({ params }: Props) {
           <p className="text-sm text-muted-foreground">{doc.name}</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{doc.title}</h1>
           <p className="mt-3 text-muted-foreground">{doc.summary}</p>
+          {doc.category === "players" && (
+            <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+              {[
+                ["생몰", doc.years],
+                ["세계 챔피언", doc.reign],
+              ].map(([label, value]) => (
+                <div key={label} className="flex gap-2">
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </header>
 
         <div className={DOC_PROSE_CLASS}>{content}</div>
 
         <footer className="mt-12 space-y-6 border-t pt-8">
-          {links.map(({ title, items }) => (
-            <section key={title}>
-              <h2 className="font-semibold">{title}</h2>
-              <ul className="mt-2 flex flex-wrap gap-2 text-sm">
-                {items.map(({ href, label }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="inline-block rounded-md border px-2.5 py-1 hover:bg-muted"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+          {links.map((link) => (
+            <DocLinks key={link.title} {...link} />
           ))}
           <section>
             <h2 className="font-semibold">출처</h2>

@@ -20,6 +20,9 @@ import {
   type OpeningDetail,
 } from "@/lib/openingDetail";
 import { findDocForName } from "@/lib/docsIndex";
+import DocLinks from "@/components/wiki/DocLinks";
+import { listWikiDocs } from "@/lib/wiki";
+import { playersWith, wikiHref } from "@/lib/wikiDoc";
 import { DOC_PROSE_CLASS, renderDoc } from "@/lib/mdx";
 import { koreanName } from "@/lib/koName";
 import LineViewer from "@/components/board/LineViewer";
@@ -134,6 +137,7 @@ function OpeningTools({ name }: { name: string }) {
 /** 한국어 해설 문서 */
 async function DocPage({ doc }: { doc: OpeningDoc }) {
   const content = await renderDoc(await getOpeningSource(doc.slug));
+  const players = playersWith(await listWikiDocs(), "openings", doc.slug);
   const entry =
     findBySlug(serverBook, doc.slug) ??
     serverBook.catalog().find((item) => item.name === doc.name);
@@ -178,6 +182,18 @@ async function DocPage({ doc }: { doc: OpeningDoc }) {
         </header>
 
         <div className={DOC_PROSE_CLASS}>{content}</div>
+
+        {players.length > 0 && (
+          <div className="mt-12 border-t pt-8">
+            <DocLinks
+              title="관련 선수"
+              items={players.map((player) => ({
+                href: wikiHref(player),
+                label: player.title,
+              }))}
+            />
+          </div>
+        )}
 
         {detail && (
           <div className="mt-12 border-t pt-8">

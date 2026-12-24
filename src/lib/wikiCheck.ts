@@ -101,7 +101,15 @@ export function checkWikiDoc(
   if (doc.category === "terms" && !TERM_GROUPS.includes(doc.group ?? "")) {
     errors.push(`'group'은 다음 중 하나여야 함: ${TERM_GROUPS.join(", ")}`);
   }
-  if (doc.category === "players" && !doc.years) errors.push("'years' 없음");
+  if (doc.category === "players") {
+    if (!/^\d{4}(–\d{4}|년생)$/.test(doc.years ?? "")) {
+      errors.push("'years'는 1836–1900 또는 1951년생 형식으로 써야 함");
+    }
+    // 선수 문서는 세계 챔피언만 실음
+    if (!/^\d{4}–(\d{4}|현재)(, \d{4}–(\d{4}|현재))*$/.test(doc.reign ?? "")) {
+      errors.push("'reign'은 1886–1894 형식으로 써야 함 (여러 번이면 쉼표로)");
+    }
+  }
 
   const required =
     doc.category === "players" || doc.category === "history" ? 2 : 1;
@@ -132,6 +140,10 @@ export function checkWikiDoc(
     }
     const error = pgnError(pgn);
     if (error) errors.push(`BoardLine 오류 "${pgn}" – ${error}`);
+  }
+  // 버튼 안의 용어는 링크라서, 누르면 보드 대신 용어 문서로 넘어감
+  if (/<BoardLine\b(?:(?!<\/BoardLine>)[^])*<Term\b/.test(content)) {
+    errors.push("BoardLine 안에는 Term을 쓸 수 없음");
   }
   for (const [, line] of content.matchAll(/`(1\. [^`]+)`/g)) {
     const error = pgnError(line);

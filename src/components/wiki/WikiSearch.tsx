@@ -43,7 +43,7 @@ export default function WikiSearch({
   return (
     <SearchBox
       label="백과 검색"
-      placeholder="규칙, 용어, 오프닝 검색 (캐슬링, ㅍㅋ, Najdorf, e4 c5)"
+      placeholder="용어, 선수, 오프닝 검색 (캐슬링, ㅍㅋ, Tal, e4 c5)"
       query={query}
       onQueryChange={setQuery}
       groups={[

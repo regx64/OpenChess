@@ -128,6 +128,17 @@ export function sortWikiDocs(docs: WikiDoc[]): WikiDoc[] {
   );
 }
 
+/** 이 오프닝이나 명국을 관련 항목으로 적은 선수 문서 */
+export function playersWith(
+  docs: WikiDoc[],
+  key: "openings" | "games",
+  id: string,
+): WikiDoc[] {
+  return sortWikiDocs(
+    docs.filter((doc) => doc.category === "players" && doc[key].includes(id)),
+  );
+}
+
 /** 갈래별로 묶습니다. 갈래가 없는 문서는 제목 없는 묶음으로 맨 앞에 둠 */
 export function groupWikiDocs(
   docs: WikiDoc[],

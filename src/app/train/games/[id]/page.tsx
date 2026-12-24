@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { MODEL_GAMES } from "@/data/games";
 import LineViewer from "@/components/board/LineViewer";
+import DocLinks from "@/components/wiki/DocLinks";
 import { listOpeningDocs } from "@/lib/openings";
+import { listWikiDocs } from "@/lib/wiki";
+import { playersWith, wikiHref } from "@/lib/wikiDoc";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -30,6 +33,7 @@ export default async function GamePage({ params }: Props) {
   const game = MODEL_GAMES.find((g) => g.id === id);
   if (!game) notFound();
   const doc = (await listOpeningDocs()).find((d) => d.slug === game.doc);
+  const players = playersWith(await listWikiDocs(), "games", id);
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
       <Link
@@ -57,6 +61,15 @@ export default async function GamePage({ params }: Props) {
               {doc.title} 해설
             </Link>
           )}
+          <div className="mt-6">
+            <DocLinks
+              title="관련 선수"
+              items={players.map((player) => ({
+                href: wikiHref(player),
+                label: player.title,
+              }))}
+            />
+          </div>
           <p className="mt-4 text-sm text-muted-foreground">
             ▶ 버튼으로 자동 재생하거나, 보드를 누른 뒤 ← → 키로 한 수씩 넘겨
             보세요.

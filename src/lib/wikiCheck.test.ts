@@ -67,11 +67,23 @@ describe("백과 문서 검사", () => {
     expectOne(check({ category: "terms" }), "group");
     expectOne(check({ category: "terms", group: "기타" }), "group");
   });
-  test("선수의 생몰 연도", () =>
-    expectOne(
-      check({ category: "players", sources: [source, source] }),
-      "years",
-    ));
+  test("선수의 생몰 연도와 재위 기간", () => {
+    const player: Partial<WikiDoc> = {
+      category: "players",
+      sources: [source, source],
+      years: "1836–1900",
+      reign: "1886–1894",
+    };
+    expect(check(player)).toEqual([]);
+    expect(check({ ...player, years: "2005년생", reign: "2026–현재" })).toEqual(
+      [],
+    );
+    expect(check({ ...player, reign: "1927–1935, 1937–1946" })).toEqual([]);
+    expectOne(check({ ...player, years: null }), "years");
+    expectOne(check({ ...player, years: "1836-1900" }), "years");
+    expectOne(check({ ...player, reign: null }), "reign");
+    expectOne(check({ ...player, reign: "1886" }), "reign");
+  });
   test("큰따옴표로 쓴 BoardLine", () => {
     expect(check({}, '<BoardLine pgn="1. e4 e5">보기</BoardLine>')).toEqual([]);
     expectOne(
@@ -112,6 +124,16 @@ describe("백과 문서 검사", () => {
       check({}, '<BoardLine pgn={"1. e4"}>보기</BoardLine>'),
       "BoardLine",
     ));
+  test("BoardLine 안의 Term", () => {
+    const docs = new Set(["terms/fork"]);
+    const line = (text: string) => `<BoardLine pgn='1. e4'>${text}</BoardLine>`;
+    const term = '<Term id="fork">포크</Term>';
+    expect(checkTerms(term, docs)).toEqual([]);
+    expect(check({}, `${line("보기")}\n\n${line("보기")}`)).toEqual([]);
+    expect(check({}, line(term))).toContain(
+      "BoardLine 안에는 Term을 쓸 수 없음",
+    );
+  });
   test("보드 없는 문서의 BoardLine", () =>
     expectOne(
       check({ board: null }, "<BoardLine pgn='1. e4'>보기</BoardLine>"),
