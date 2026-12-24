@@ -3,7 +3,12 @@ import { readdirSync, readFileSync } from "fs";
 import matter from "gray-matter";
 import { buildWikiIndex, searchWiki } from "./wikiSearch";
 import { isOpeningQuery } from "./search";
-import { parseWikiDoc, toWikiRef, type WikiCategory } from "./wikiDoc";
+import {
+  parseWikiDoc,
+  toWikiRef,
+  WIKI_CATEGORIES,
+  type WikiCategory,
+} from "./wikiDoc";
 
 const load = (category: WikiCategory) =>
   readdirSync(`wiki/${category}`).map(
@@ -15,7 +20,7 @@ const load = (category: WikiCategory) =>
       ).doc,
   );
 const index = buildWikiIndex(
-  [...load("rules"), ...load("terms")].map(toWikiRef),
+  WIKI_CATEGORIES.flatMap(({ id }) => load(id)).map(toWikiRef),
 );
 const slugs = (query: string) =>
   searchWiki(index, query).map(({ href }) => href.split("/").pop());
@@ -43,6 +48,14 @@ describe("백과 검색", () => {
     expect(slugs("IQP")[0]).toBe("isolated-pawn");
     expect(slugs("e.p.")[0]).toBe("en-passant");
     expect(slugs("50수")[0]).toBe("draws");
+  });
+  test("선수와 역사 문서", () => {
+    expect(slugs("탈")[0]).toBe("tal");
+    expect(slugs("카스파로프")[0]).toBe("kasparov");
+    expect(slugs("ㅋㅅㅍㄹㅍ")[0]).toBe("kasparov");
+    expect(slugs("magnus")[0]).toBe("carlsen");
+    expect(slugs("올림피아드")[0]).toBe("chess-olympiad");
+    expect(slugs("딥블루")[0]).toBe("computers-and-chess");
   });
   test("수순·ECO 코드는 별칭이 정확히 같은 문서만", () => {
     expect(slugs("O-O")).toEqual(["castling"]);

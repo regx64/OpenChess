@@ -60,6 +60,7 @@ export default async function WikiCategoryPage({ params }: Props) {
                   <span className="font-semibold">{doc.title}</span>
                   <span className="block text-sm text-muted-foreground">
                     {doc.name}
+                    {doc.reign && ` · ${doc.reign}`}
                   </span>
                   <span className="mt-2 block text-sm text-muted-foreground">
                     {doc.summary}

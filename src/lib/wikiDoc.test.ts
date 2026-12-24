@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   isWikiCategory,
   parseWikiDoc,
+  playersWith,
   groupWikiDocs,
   sortWikiDocs,
   wikiHref,
@@ -79,5 +80,20 @@ describe("백과 문서", () => {
     expect(wikiHref({ category: "rules", slug: "castling" })).toBe(
       "/wiki/rules/castling",
     );
+  });
+  test("오프닝·명국을 관련 항목으로 적은 선수를 순서대로 찾음", () => {
+    const player = (slug: string, order: number, extra: string) =>
+      parseWikiDoc("players", slug, source(slug, `order: ${order}\n${extra}`))
+        .doc;
+    const docs = [
+      player("fischer", 11, "openings: [ruy-lopez]\ngames: [game-a]"),
+      player("steinitz", 1, "openings: [ruy-lopez]"),
+      make("규칙", "openings: [ruy-lopez]"),
+    ];
+    const slugs = (key: "openings" | "games", id: string) =>
+      playersWith(docs, key, id).map(({ slug }) => slug);
+    expect(slugs("openings", "ruy-lopez")).toEqual(["steinitz", "fischer"]);
+    expect(slugs("games", "game-a")).toEqual(["fischer"]);
+    expect(slugs("games", "none")).toEqual([]);
   });
 });
